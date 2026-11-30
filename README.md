@@ -2,7 +2,7 @@
 
 **A hands-on lab building network knowledge for security investigation: from how two hosts talk on a LAN, to traffic analysis, reconnaissance, detection, and a simulated DFIR network investigation.**
 
-`VirtualBox · Kali Linux · Windows 10` · `Wireshark · Nmap · Suricata` · `RFC 3227 · ISO/IEC 27037 · NIST SP 800-86 / 800-61` · `Status: In progress — Modules 00–03 complete, Module 04 (Reconnaissance) in progress`
+`VirtualBox · Kali Linux · Windows 10` · `Wireshark · Nmap · Suricata` · `RFC 3227 · ISO/IEC 27037 · NIST SP 800-86 / 800-61` · `Status: In progress — Modules 00–04 complete, Module 05 (Network Defense) next`
 
 ---
 
@@ -28,7 +28,7 @@ Every lab follows the same discipline used in my forensic investigations:
 | [**01 — Networking Fundamentals**](module01-networking-fundamentals/) | IPv4, subnetting, MAC, ARP, ICMP, DHCP, DNS, TCP/UDP | `ip`, `ipconfig`, Wireshark | ✅ Complete |
 | [**02 — Network Architecture**](module02-network-architecture/) | VLANs, trunking, inter-VLAN routing, NAT, ACLs | Cisco Packet Tracer | ✅ Complete |
 | [**03 — Traffic Analysis**](module03-traffic-analysis/) | PCAP analysis, TCP/TLS handshakes, DNS, HTTP, C2/exfiltration patterns | Wireshark | ✅ Complete |
-| [**04 — Network Reconnaissance**](module04-network-reconnaissance/) | Host discovery, port/service/OS detection, exposure mapping | Nmap | 🟡 In progress |
+| [**04 — Network Reconnaissance**](module04-network-reconnaissance/) | Host discovery, port/service/OS detection, exposure mapping | Nmap | ✅ Complete |
 | [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables/UFW, Suricata | ⬜ Planned |
 | [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | ⬜ Planned |
 
@@ -71,6 +71,7 @@ With switching, routing, a firewall, IPv4 addressing, DHCP, DNS, NAT, ACLs, and 
 | [**LAB 16 — Host Discovery: ARP vs Ping**](module04-network-reconnaissance/lab16-host-discovery/) | Same /24 swept with ARP (4 hosts, 2.5 s) and ping only (2–3 hosts, ~40 s); a host firewall hides from ping but not from ARP; a forgotten manual `ICMPv4-In` rule found on the Windows VM and disabled; "no reply" read as filtered, not absent | Scanner output screenshots |
 | [**LAB 17 — Port Scanning: Open, Closed, Filtered, and SYN vs Connect**](module04-network-reconnaissance/lab17-port-scanning/) | Default firewall: 1000/1000 filtered; narrowly scoped rules produce `open` on 445 while an empty allowed port stays `filtered` (Windows stealth) but shows `closed` on Linux; SYN vs connect scan on the wire (3 vs 4 packets) and the `win 1024` raw-SYN fingerprint | Scanner and `tcpdump` screenshots |
 | [**LAB 18 — Service and OS Detection: Reading the Badge, and Faking It**](module04-network-reconnaissance/lab18-service-and-os-detection/) | Windows OS identified only as a family ("JUST GUESSING", 7 candidates) because stealth mode left no closed port; OpenSSH/Apache versions read straight from banners; a one-line `ncat` fake banner makes Nmap report OpenSSH 7.4 | Scanner screenshots |
+| [**LAB 19 — NSE Scripts and the Lab's Exposure Map**](module04-network-reconnaissance/lab19-nse-and-exposure-map/) | SMB queried without credentials (no SMBv1, signing optional, clock readable); full 65,535-port scans find a default-allowed port (7680) missed by top-1000 scans; exposure map with origin and decision; lab exceptions removed and verified | Scanner and `ss` screenshots |
 
 ---
 
