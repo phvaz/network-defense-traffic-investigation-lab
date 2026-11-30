@@ -21,7 +21,7 @@ Host discovery · port scanning · TCP connect vs SYN scan · service and OS det
 | Lab | Topic | Status |
 |---|---|---|
 | [**LAB 16 — Host Discovery: ARP vs Ping**](lab16-host-discovery/) | ARP sweep vs ICMP-only sweep of the lab /24; why a host firewall hides a host from ping but not from ARP; a forgotten manual firewall exception found and closed | ✅ Complete |
-| LAB 17 — Port Scanning | Opening services on the Windows VM; open / closed / filtered; TCP connect vs SYN scan, compared in a capture | ⬜ Planned |
+| [**LAB 17 — Port Scanning: Open, Closed, Filtered, and SYN vs Connect**](lab17-port-scanning/) | Firewall rules produce each port state; Windows stealth mode turns an empty port into `filtered`; SYN vs connect scan compared packet by packet, with the raw-SYN fingerprint | ✅ Complete |
 | LAB 18 — Service and OS Detection | Services on Kali; `-sV` and `-O`; banners and TTL as clues, and how they can be faked | ⬜ Planned |
 | LAB 19 — NSE and Exposure Map | Nmap scripts; final map of what the lab exposes and what should be closed | ⬜ Planned |
 
@@ -33,3 +33,5 @@ Host discovery · port scanning · TCP connect vs SYN scan · service and OS det
 - **On a local segment, ARP finds everyone;** a host firewall cannot hide from it without leaving the network.
 - **"No reply to ping" is consistent with a filtered host, not an absent one.**
 - **Temporary firewall exceptions drift into permanent exposure** unless they are tracked.
+- **An empty port on Windows looks filtered, on Linux closed:** the port state depends on the target OS as well as the firewall.
+- **A SYN scan never reaches the service; a connect scan does.** That decides which logs can show it.
