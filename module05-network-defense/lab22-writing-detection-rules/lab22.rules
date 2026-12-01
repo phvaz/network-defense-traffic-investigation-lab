@@ -1,0 +1,4 @@
+# LAB 22 — own Suricata rules (final versions), tested offline on LAB 14's capture
+alert http any any -> any any (msg:"LAB22 PowerShell User-Agent"; flow:established,to_server; http.user_agent; content:"PowerShell"; nocase; sid:9000001; rev:1;)
+alert http any any -> any any (msg:"LAB22 Possible beacon: 5 HTTP requests in 60s"; flow:established,to_server; http.uri; content:"/"; threshold: type threshold, track by_src, count 5, seconds 60; sid:9000002; rev:1;)
+alert tcp any any -> any any (msg:"LAB22 Nmap raw SYN window 1024"; flags:S; window:1024; threshold: type both, track by_src, count 20, seconds 60; sid:9000003; rev:2;)
