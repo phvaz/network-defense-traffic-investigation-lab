@@ -20,7 +20,7 @@ Firewall fundamentals · stateful inspection · iptables/nftables · UFW · ACLs
 |---|---|---|
 | [**LAB 20 — Host Firewall with nftables: Default Deny, State, and Logging**](lab20-host-firewall-nftables/) | Default-deny input chain on Kali; stateless failure and the `ct state` fix; drop logging read as evidence of an Nmap scan | ✅ Complete |
 | [**LAB 21 — Suricata: First Alerts**](lab21-suricata-first-alerts/) | ET Open on Kali; a scan that raised nothing (rule disabled, then wrong direction for an internal attacker); one thresholded alert for ~1000 SYNs | ✅ Complete |
-| LAB 22 — Writing Detection Rules | Own rules for the Nmap SYN fingerprint, the PowerShell beacon and the upload from LAB 14; tested offline on earlier captures | ⬜ Planned |
+| [**LAB 22 — Writing Detection Rules**](lab22-writing-detection-rules/) | Three own rules replayed on the LAB 14 capture: PowerShell User-Agent (13 alerts), beacon rate (2), Nmap raw SYN (2,000 → 1 with threshold); ET Open caught none of it | ✅ Complete |
 | LAB 23 — Alert Triage and PCAP Correlation | From alert to packets; false positives and tuning | ⬜ Planned |
 | LAB 24 — IPS Mode (optional) | Suricata dropping instead of alerting | ⬜ Planned |
 
@@ -32,3 +32,4 @@ Firewall fundamentals · stateful inspection · iptables/nftables · UFW · ACLs
 - **Without state, a firewall drops the replies to its own host's traffic.**
 - **A firewall drop log is evidence of attempts that no application ever saw,** and packet shape in it (window size, TTL) can point to the tool.
 - **An IDS alert depends on the rule being enabled and on address groups that match the network;** an internal attacker can fall outside `$EXTERNAL_NET`.
+- **A rule is tested like a hypothesis:** replay known evidence, predict the count, and tune until one event gives one readable alert.
