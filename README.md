@@ -2,7 +2,7 @@
 
 **A hands-on lab building network knowledge for security investigation: from how two hosts talk on a LAN, to traffic analysis, reconnaissance, detection, and a simulated DFIR network investigation.**
 
-`VirtualBox · Kali Linux · Windows 10` · `Wireshark · Nmap · Suricata` · `RFC 3227 · ISO/IEC 27037 · NIST SP 800-86 / 800-61` · `Status: In progress — Modules 00–04 complete, Module 05 (Network Defense) next`
+`VirtualBox · Kali Linux · Windows 10` · `Wireshark · Nmap · Suricata` · `RFC 3227 · ISO/IEC 27037 · NIST SP 800-86 / 800-61` · `Status: In progress — Modules 00–04 complete, Module 05 (Network Defense) in progress`
 
 ---
 
@@ -29,7 +29,7 @@ Every lab follows the same discipline used in my forensic investigations:
 | [**02 — Network Architecture**](module02-network-architecture/) | VLANs, trunking, inter-VLAN routing, NAT, ACLs | Cisco Packet Tracer | ✅ Complete |
 | [**03 — Traffic Analysis**](module03-traffic-analysis/) | PCAP analysis, TCP/TLS handshakes, DNS, HTTP, C2/exfiltration patterns | Wireshark | ✅ Complete |
 | [**04 — Network Reconnaissance**](module04-network-reconnaissance/) | Host discovery, port/service/OS detection, exposure mapping | Nmap | ✅ Complete |
-| [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables/UFW, Suricata | ⬜ Planned |
+| [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables/UFW, Suricata | 🟡 In progress |
 | [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | ⬜ Planned |
 
 ---
@@ -72,6 +72,7 @@ With switching, routing, a firewall, IPv4 addressing, DHCP, DNS, NAT, ACLs, and 
 | [**LAB 17 — Port Scanning: Open, Closed, Filtered, and SYN vs Connect**](module04-network-reconnaissance/lab17-port-scanning/) | Default firewall: 1000/1000 filtered; narrowly scoped rules produce `open` on 445 while an empty allowed port stays `filtered` (Windows stealth) but shows `closed` on Linux; SYN vs connect scan on the wire (3 vs 4 packets) and the `win 1024` raw-SYN fingerprint | Scanner and `tcpdump` screenshots |
 | [**LAB 18 — Service and OS Detection: Reading the Badge, and Faking It**](module04-network-reconnaissance/lab18-service-and-os-detection/) | Windows OS identified only as a family ("JUST GUESSING", 7 candidates) because stealth mode left no closed port; OpenSSH/Apache versions read straight from banners; a one-line `ncat` fake banner makes Nmap report OpenSSH 7.4 | Scanner screenshots |
 | [**LAB 19 — NSE Scripts and the Lab's Exposure Map**](module04-network-reconnaissance/lab19-nse-and-exposure-map/) | SMB queried without credentials (no SMBv1, signing optional, clock readable); full 65,535-port scans find a default-allowed port (7680) missed by top-1000 scans; exposure map with origin and decision; lab exceptions removed and verified | Scanner and `ss` screenshots |
+| [**LAB 20 — Host Firewall with nftables: Default Deny, State, and Logging**](module05-network-defense/lab20-host-firewall-nftables/) | Roles flipped (Windows scans, Kali defends); default deny turns open/closed into filtered; a stateless ruleset kills outbound replies (100 % ping loss) until `ct state` is added; drop log shows 4 SYNs / 176 bytes with Nmap's `WINDOW=1024` and randomised TTLs | Firewall, log and scanner screenshots |
 
 ---
 
