@@ -1,6 +1,6 @@
 # Module 05 — Network Defense
 
-`Status: In progress`
+`Status: Complete`
 
 ## Objective
 
@@ -22,7 +22,6 @@ Firewall fundamentals · stateful inspection · iptables/nftables · UFW · ACLs
 | [**LAB 21 — Suricata: First Alerts**](lab21-suricata-first-alerts/) | ET Open on Kali; a scan that raised nothing (rule disabled, then wrong direction for an internal attacker); one thresholded alert for ~1000 SYNs | ✅ Complete |
 | [**LAB 22 — Writing Detection Rules**](lab22-writing-detection-rules/) | Three own rules replayed on the LAB 14 capture: PowerShell User-Agent (13 alerts), beacon rate (2), Nmap raw SYN (2,000 → 1 with threshold); ET Open caught none of it | ✅ Complete |
 | [**LAB 23 — Alert Triage and PCAP Correlation**](lab23-alert-triage-and-pcap-correlation/) | One alert followed through `flow_id` to 240 packets; alert time ≠ activity start; a deliberate false positive tuned away by suppression (benign 1 → 0, LAB 14 16 → 16) | ✅ Complete |
-| LAB 24 — IPS Mode (optional) | Suricata dropping instead of alerting | ⬜ Planned |
 
 ---
 
