@@ -1,0 +1,17 @@
+12/03/2026-17:45:17.759670  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49891 -> 192.168.56.102:8080
+12/03/2026-17:52:46.493591  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49896 -> 192.168.56.102:8080
+12/03/2026-17:52:57.653504  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49897 -> 192.168.56.102:8080
+12/03/2026-17:53:09.803382  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49898 -> 192.168.56.102:8080
+12/03/2026-17:53:23.988476  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49899 -> 192.168.56.102:8080
+12/03/2026-17:53:34.193627  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49900 -> 192.168.56.102:8080
+12/03/2026-17:53:34.193627  [**] [1:9000002:1] LAB22 Possible beacon: 5 HTTP requests in 60s [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49900 -> 192.168.56.102:8080
+12/03/2026-17:53:44.388264  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49901 -> 192.168.56.102:8080
+12/03/2026-17:53:56.579876  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49902 -> 192.168.56.102:8080
+12/03/2026-17:54:06.750250  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49903 -> 192.168.56.102:8080
+12/03/2026-17:54:19.922338  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49904 -> 192.168.56.102:8080
+12/03/2026-17:54:31.084540  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49905 -> 192.168.56.102:8080
+12/03/2026-17:54:42.260098  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49906 -> 192.168.56.102:8080
+12/03/2026-17:54:42.260098  [**] [1:9000002:1] LAB22 Possible beacon: 5 HTTP requests in 60s [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49906 -> 192.168.56.102:8080
+12/03/2026-17:54:52.452853  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49907 -> 192.168.56.102:8080
+12/03/2026-17:55:57.416586  [**] [1:9000003:2] LAB22 Nmap raw SYN window 1024 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:54716 -> 192.168.56.102:587
+12/03/2026-18:03:44.166926  [**] [1:9000001:1] LAB22 PowerShell User-Agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.101:49955 -> 192.168.56.102:8080

@@ -21,5 +21,5 @@ Investigate the incident end to end: identify the hosts involved, analyse addres
 | Lab | Topic | Status |
 |---|---|---|
 | [**LAB 24 — Staging the Incident**](lab24-staging-the-incident/) | The incident produced on the lab VMs under a live sensor: delivery, jittered beacon (12 check-ins, 10–14 s), subnet scan, upload of a fake customer list hash-matched on both ends; 989 packets, 0 dropped, by two tools | ✅ Complete |
-| **LAB 25 — Investigating from the Alert** | Alert → flow → packets → rebuilt file, separating evidence from assumption | ⬜ Planned |
+| [**LAB 25 — Investigating from the Alert**](lab25-investigating-from-the-alert/) | 17 alerts decomposed (14 + 2 + 1); upload alert followed by `flow_id` to 149 kB out / 1.6 kB back; customer list rebuilt from the PCAP and hash-matched at source, wire and destination; victim hostname read from the beacon (correcting LAB 24); 10 statements labelled evidence vs assumption | ✅ Complete |
 | **LAB 26 — Timeline, IOCs and Final Report** | The three deliverables above | ⬜ Planned |
