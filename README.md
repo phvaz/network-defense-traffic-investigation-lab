@@ -2,7 +2,7 @@
 
 **A hands-on lab building network knowledge for security investigation: from how two hosts talk on a LAN, to traffic analysis, reconnaissance, detection, and a simulated DFIR network investigation.**
 
-`VirtualBox · Kali Linux · Windows 10` · `Wireshark · Nmap · Suricata` · `RFC 3227 · ISO/IEC 27037 · NIST SP 800-86 / 800-61` · `Status: In progress — Modules 00–05 complete`
+`VirtualBox · Kali Linux · Windows 10` · `Wireshark · Nmap · Suricata` · `RFC 3227 · ISO/IEC 27037 · NIST SP 800-86 / 800-61` · `Status: Complete — Modules 00–06`
 
 ---
 
@@ -30,7 +30,7 @@ Every lab follows the same discipline used in my forensic investigations:
 | [**03 — Traffic Analysis**](module03-traffic-analysis/) | PCAP analysis, TCP/TLS handshakes, DNS, HTTP, C2/exfiltration patterns | Wireshark | ✅ Complete |
 | [**04 — Network Reconnaissance**](module04-network-reconnaissance/) | Host discovery, port/service/OS detection, exposure mapping | Nmap | ✅ Complete |
 | [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables/UFW, Suricata | ✅ Complete |
-| [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | 🔄 In progress |
+| [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | ✅ Complete |
 
 ---
 
@@ -78,6 +78,7 @@ With switching, routing, a firewall, IPv4 addressing, DHCP, DNS, NAT, ACLs, and 
 | [**LAB 23 — Alert Triage and PCAP Correlation**](module05-network-defense/lab23-alert-triage-and-pcap-correlation/) | `eve.json` holds 2,013 flows (= LAB 14's conversations); the upload alert traced by `flow_id` to `POST /upload` → 200 and 240 packets in the PCAP; alert 43 s after the conversation started; a staged false positive suppressed by source without losing any LAB 14 detection | Correlation and tuning screenshots |
 | [**LAB 24 — Staging the Incident**](module06-dfir-investigation/lab24-staging-the-incident/) | Incident produced on the lab VMs under a live sensor: script delivery to `%TEMP%`, jittered beacon (10–14 s) to a fake domain, subnet scan, fake customer list uploaded and hash-matched on both ends; 989 packets, 0 dropped, agreed by `tcpdump` and Suricata | Ground-truth table; capture published in LAB 25 |
 | [**LAB 25 — Investigating from the Alert**](module06-dfir-investigation/lab25-investigating-from-the-alert/) | Investigation from the sensor's output only: 17 alerts decomposed by rule threshold; `flow_id` to a 94:1 outbound upload; exfiltrated customer list rebuilt with Export Objects, hash-matched at source, wire and destination; scan read as 510 ARP + 100 raw SYNs; hostname recovered from beacon URLs; evidence vs assumption table graded against ground truth | `lab24-incident.pcap`, `fast.log`, `eve.json` (SHA-256 verified) |
+| [**LAB 26 — Timeline, IOCs and Final Report**](module06-dfir-investigation/lab26-timeline-iocs-and-report/) | The case handed over as an incident responder would: [final report](module06-dfir-investigation/lab26-timeline-iocs-and-report/final-report.md) (findings, ATT&CK, evidence vs assumption, limitations, recommendations, reproducibility), [timeline](module06-dfir-investigation/lab26-timeline-iocs-and-report/timeline.md) in UTC on one clock, [IOCs](module06-dfir-investigation/lab26-timeline-iocs-and-report/iocs.md) | Built on LAB 25's hashed evidence |
 
 ---
 
