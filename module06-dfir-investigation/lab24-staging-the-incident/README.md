@@ -26,7 +26,7 @@ Everything ran between two VMs on the isolated host-only network. The "malware" 
 
 | Role | Machine | What runs |
 |---|---|---|
-| Victim workstation | Windows 10 VM `NEXCHAIN-WS01`, `192.168.56.101` | PowerShell 5.1 as the fake implant; Nmap 7.993 |
+| Victim workstation | Windows 10 VM `DESKTOP-2F965T3` (user profile `NEXCHAIN-WS01`), `192.168.56.101` | PowerShell 5.1 as the fake implant; Nmap 7.993 |
 | "External" attacker infrastructure | Kali `192.168.56.102`, TCP **8080** | `site/c2.py` |
 | Network sensor | Kali `eth1` | `tcpdump` (full packets) and Suricata (live, only the three LAB 22 rules) |
 
@@ -136,6 +136,8 @@ A fake customer list is created, hashed **before** it leaves, and uploaded. It w
 The unexpected name `intranet.acme.lab` for `.102` is a clue left for LAB 25: the same IP has more than one name on the victim.
 
 **Capture.** `tcpdump`: **989 packets captured, 989 received by filter, 0 dropped**. Suricata, stopped afterwards: `eth1: packets: 989, drops: 0`. Two independent tools agree on the packet count. File: `lab24-incident.pcap`, 221,492 bytes, SHA-256 `d789b88879e77d8ba34b174c8b24694fc94929771a1e9f5d6b8e5c8099af03cb`, hashed after `tcpdump` exited.
+
+> **Correction (from LAB 25).** An earlier version of this write-up named the victim `NEXCHAIN-WS01`. That is the Windows user profile visible in the PowerShell prompt. The computer name, `DESKTOP-2F965T3`, was found in the beacon URLs during the LAB 25 investigation.
 
 ---
 
