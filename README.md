@@ -30,7 +30,7 @@ Every lab follows the same discipline used in my forensic investigations:
 | [**03 — Traffic Analysis**](module03-traffic-analysis/) | PCAP analysis, TCP/TLS handshakes, DNS, HTTP, C2/exfiltration patterns | Wireshark | ✅ Complete |
 | [**04 — Network Reconnaissance**](module04-network-reconnaissance/) | Host discovery, port/service/OS detection, exposure mapping | Nmap | ✅ Complete |
 | [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables/UFW, Suricata | ✅ Complete |
-| [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | ⬜ Planned |
+| [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | 🔄 In progress |
 
 ---
 
@@ -76,6 +76,7 @@ With switching, routing, a firewall, IPv4 addressing, DHCP, DNS, NAT, ACLs, and 
 | [**LAB 21 — Suricata: First Alerts**](module05-network-defense/lab21-suricata-first-alerts/) | ET Open (53,609 rules enabled); DHCP hostname alert from the sensor itself; Nmap scan missed twice (sid 2009582 disabled, then `$EXTERNAL_NET` excluded the internal attacker); after the fix, 1 thresholded alert for ~1000 SYNs | `fast.log` screenshot |
 | [**LAB 22 — Writing Detection Rules**](module05-network-defense/lab22-writing-detection-rules/) | Offline replay of the LAB 14 capture: ET Open caught nothing; own rules for PowerShell User-Agent (13 = 12 beacons + 1 upload), beacon rate (2 alerts; worker threads changed the count), Nmap raw SYN (2,000 alerts → 1 with threshold) | Rules file, rule-run screenshots |
 | [**LAB 23 — Alert Triage and PCAP Correlation**](module05-network-defense/lab23-alert-triage-and-pcap-correlation/) | `eve.json` holds 2,013 flows (= LAB 14's conversations); the upload alert traced by `flow_id` to `POST /upload` → 200 and 240 packets in the PCAP; alert 43 s after the conversation started; a staged false positive suppressed by source without losing any LAB 14 detection | Correlation and tuning screenshots |
+| [**LAB 24 — Staging the Incident**](module06-dfir-investigation/lab24-staging-the-incident/) | Incident produced on the lab VMs under a live sensor: script delivery to `%TEMP%`, jittered beacon (10–14 s) to a fake domain, subnet scan, fake customer list uploaded and hash-matched on both ends; 989 packets, 0 dropped, agreed by `tcpdump` and Suricata | Ground-truth table; capture published in LAB 25 |
 
 ---
 
