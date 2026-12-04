@@ -146,7 +146,7 @@ Rastreamento concluído.
 - **Three probes per TTL.** This is why `tracert` prints three latency columns per hop.
 - **The destination is always `8.8.8.8`; the responder changes.** Each router that discards a probe identifies itself. Collecting the responders gives the path.
 - **The trace ends with an Echo Reply, not Time Exceeded.** The TTL 9 probes arrived with TTL to spare, so the destination answered normally. That is the signal for `tracert` to stop.
-- **Real TTL vs the VM's TTL.** Google's replies arrived with `ttl=117`, a value decremented along the return path. Inside the VM, the same destination appeared with `ttl=64`. This directly confirms that the VirtualBox NAT rewrites the reply.
+- **Real TTL vs the VM's TTL.** Google's replies arrived with `ttl=117`, a value decremented along the return path. Inside the VM, the same destination appeared with `ttl=64`. This is consistent with the VirtualBox NAT answering or rewriting the reply itself.
 - **"No response found!"** on the requests only means Wireshark found no matching Echo Reply. The answer to those probes was a different ICMP type (Time Exceeded).
 - **Vendor from MAC.** The next-hop MAC OUI identified the home router's vendor, the same technique as in LAB 01. The MAC itself is redacted here.
 
@@ -177,7 +177,7 @@ Hashes were computed on the Windows host immediately after saving:
 
 **Why the captures are not published.** Unlike the lab captures, these were taken on the examiner's own home network. They contain ISP infrastructure addresses and the MAC addresses of the examiner's network interface and home router, which together identify the examiner's network. Under the data-minimisation principle, only what the analysis needs is published: the hashes, redacted screenshots, and the written analysis. The original files are retained unaltered and can be provided for independent review. Any copy can be verified against the hashes above.
 
-**Redactions applied to the screenshots:** ISP hop addresses (hops 3–6) in the packet list and the `tracert` output; MAC addresses in the packet details, hex bytes, and ASCII column; the Windows taskbar (cropped).
+**Redactions applied to the screenshots:** ISP hop addresses (hops 3–6) in the packet list and the `tracert` output; MAC addresses in the packet details, hex bytes, and ASCII column; the host's Windows user name in the PowerShell prompt and the capture interface GUID; the Windows taskbar (cropped).
 
 ---
 

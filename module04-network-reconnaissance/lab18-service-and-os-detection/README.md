@@ -130,3 +130,20 @@ Why this matters: a ten-year-old version suggests many publicly known, long-fixe
 
 - Kali: `ssh` and `apache2` stopped again (`sudo systemctl stop ssh apache2`); the `ncat` fake service stopped with `Ctrl+C`.
 - Windows VM: rules `LAB17-445` and `LAB17-8080` still enabled (for LAB 19); `ICMPv4-In` disabled.
+
+---
+
+## 9. Verification Q&A
+
+1. **Why did Nmap only "guess" the Windows version?**
+   OS detection works best with at least one open and one closed port. The Windows VM had no closed port (no RST from empty ports, LAB 17), so the fingerprint was incomplete. The family was clear; the version was not.
+2. **Where did the exact OpenSSH and Apache versions come from?**
+   From the services themselves: the SSH identification string and the HTTP `Server` header. `-sV` reads what the service announces.
+3. **What did the fake banner on port 2222 show?**
+   That version detection reports a claim. A one-line `ncat` listener was reported as `OpenSSH 7.4`. A version found by a scan must be confirmed on the host before it is written up as fact.
+
+---
+
+## 10. References
+
+Nmap Reference Guide, "Service and Version Detection" and "OS Detection" · RFC 4253 (SSH protocol version exchange) · RFC 9110 (HTTP `Server` header) · MITRE ATT&CK T1046.

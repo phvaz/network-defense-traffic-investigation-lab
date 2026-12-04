@@ -95,7 +95,7 @@ C:\Users\NEXCHAIN-WS01>netstat -ano | findstr LISTENING
 
 ![netstat -ano | findstr LISTENING on the Windows VM](screenshots/02-windows-netstat-listening.png)
 
-**Observed:** 21 listening sockets on 10 distinct TCP ports, against zero on Kali. Only TCP appears, because `findstr LISTENING` filters on the state column and UDP sockets have no state.
+**Observed:** 21 listening sockets on 11 distinct TCP ports, against zero on Kali. Only TCP appears, because `findstr LISTENING` filters on the state column and UDP sockets have no state.
 
 ### Who owns each port
 
@@ -145,14 +145,14 @@ The screenshot covers the combined `findstr` mapping (run twice, identical outpu
 
 ### Interpretation
 
-- **Windows is a "busy building", Kali an empty one.** The same lab, two default installs, ten listening ports versus zero. Each listener is a door someone could knock on.
+- **Windows is a "busy building", Kali an empty one.** The same lab, two default installs, eleven listening ports versus zero. Each listener is a door someone could knock on.
 - **PID 4 is the Windows kernel.** Ports 139 and 445 are served by the kernel's own SMB/NetBIOS drivers, not by a user program, which is why `tasklist` shows no service for it.
 - **Port 139 is bound per interface; everything else to all interfaces.** NetBIOS attaches to each IPv4 address separately, which is why it appears twice, once on the NAT adapter and once on the lab adapter.
 - **The 4966x ports are RPC dynamic ports.** Port 135 is the reception desk; the high ports are the offices behind it. Each one belongs to a core Windows component (`lsass`, `EventLog`, `Schedule`, `Spooler`, ...).
 - **Some listeners exist for features the lab does not use.** Delivery Optimization (7680), Connected Devices (5040) and the Print Spooler are open on a VM that shares no updates, pairs no devices and prints nothing. That is attack surface nobody asked for.
 - **Listening is not the same as reachable.** This table shows what the host is ready to accept. Whether another host can actually reach these ports also depends on the Windows Firewall, which this lab did not test (see Module 04).
 
-**Conclusion (high confidence, two sources agree, `netstat` and `tasklist`):** the Windows VM listens on 10 TCP ports, all owned by built-in Windows components. No listener belongs to a third-party or unknown program.
+**Conclusion (high confidence, two sources agree, `netstat` and `tasklist`):** the Windows VM listens on 11 TCP ports, all owned by built-in Windows components. No listener belongs to a third-party or unknown program.
 
 ---
 
@@ -224,7 +224,7 @@ The command outputs were not saved to files at the time, so there are no hashes 
 
 ## 9. Verification Q&A
 
-1. **Why did Kali show zero listening ports and Windows ten?**
+1. **Why did Kali show zero listening ports and Windows eleven?**
    A default Kali install starts no network services. Windows starts many by default (file sharing, RPC, update sharing, printing, device features), and each one opens a listening port.
 2. **What does `0.0.0.0:445` mean, compared with `192.168.56.101:139`?**
    `0.0.0.0` means the service listens on every interface. `192.168.56.101` means only on that one interface. That is why port 139 appears twice, once per adapter.

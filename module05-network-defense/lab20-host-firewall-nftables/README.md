@@ -26,7 +26,7 @@ Module 04 attacked. Module 05 defends, so the roles flip: **the Windows VM scans
 | Attacker | Windows 10 VM, Nmap 7.993 for Windows + Npcap 1.90 (installed for this module) | `192.168.56.101` |
 | Defender | Kali Linux 2026.1, `ssh` (22) and `apache2` (80) running | `192.168.56.102` |
 
-The Windows VM resolves Kali as `intranet.acme.lab`, a `hosts` file entry left on purpose since LAB 12.
+The Windows VM resolves Kali as `intranet.acme.lab`, a `hosts` file entry left on purpose since LAB 13.
 
 ## 2. Key concepts
 
@@ -164,3 +164,22 @@ Each log line records time, interface, source and destination MAC and IP, ports 
 
 - Kali: table `inet lab20` active (not persisted; gone on reboot; remove with `sudo nft delete table inet lab20`). `ssh` and `apache2` running.
 - Windows VM: Nmap for Windows installed.
+
+---
+
+## 10. Verification Q&A
+
+1. **Why did Kali's own outbound ping fail under the first (stateless) ruleset?**
+   The echo replies come back inbound. With `policy drop` on input and no rule for them, the replies were dropped like any other unsolicited packet: 100 % loss.
+2. **What does `ct state established,related accept` change?**
+   It accepts packets that belong to, or are related to, connections Kali already has (the replies), without opening any port to new connections.
+3. **Where do the 4 packets and 176 bytes in the drop counter come from?**
+   2 ports (80, 443) × 2 probes each × 44-byte SYNs = 4 packets, 176 bytes.
+4. **Why is the drop log evidence, and why is it fragile?**
+   It records attempts that never reached any application, so no service log would show them. The ruleset and its counters live in kernel memory and are lost on reboot unless persisted and shipped off the host.
+
+---
+
+## 11. References
+
+nftables wiki ("Simple ruleset for a workstation", "Matching connection tracking stateful metainformation", "Logging traffic") · NIST SP 800-41 Rev. 1 (Guidelines on Firewalls and Firewall Policy) · RFC 9293 (TCP).

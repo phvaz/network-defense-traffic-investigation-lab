@@ -168,3 +168,22 @@ This rule is written with `any any -> any any`, so it fires for the internal sca
 
 - Kali: rules in `~/lab22/minhas.rules` (copy in this folder as `lab22.rules`), test outputs in `~/lab22/teste1`–`teste5`. They are not loaded by the live sensor.
 - Windows VM: unchanged.
+
+---
+
+## 10. Verification Q&A
+
+1. **Why did rule 9000001 fire exactly 13 times on the LAB 14 capture?**
+   Every request with a PowerShell User-Agent matched: 12 beacons plus the 1 upload.
+2. **Why did the beacon rule give 1 alert with two worker threads and 2 with one?**
+   A counting rule depends on the order in which packets are processed. With several workers the order can change between runs; `--runmode single` makes the test reproducible.
+3. **How was the scan rule reduced from 2,000 alerts to 1?**
+   By adding `threshold: type both, track by_src, count 20, seconds 60`: alert once per source per minute after 20 matching SYNs.
+4. **Why write rules for the environment when ET Open has 53,000?**
+   On this capture ET Open raised nothing useful for the scan, the beacon or the upload. Generic rules do not know what is normal or abnormal in a specific network.
+
+---
+
+## 11. References
+
+Suricata User Guide ("Rules Format", "HTTP Keywords" (`http.user_agent`, `http.uri`), "Flow Keywords", "Thresholding") · Nmap Reference Guide, "TCP SYN scan" · MITRE ATT&CK T1071.001, T1046, T1041.

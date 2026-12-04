@@ -89,7 +89,7 @@ Every event carrying that `flow_id`:
 Two triage points:
 
 - **Alert time is not activity time.** The alert is stamped 21:18:11; the conversation started 43 s earlier (21:17:28). A timeline built from alert timestamps alone would place the start of the exfiltration wrong.
-- **Bytes on the wire < file size.** 5,156,951 bytes recorded towards the server, against a 5,242,880-byte file whose hash was verified on both ends in LAB 14. Fewer bytes than the payload is consistent with the capture gaps already documented in LAB 14 (packets the capture missed, not data the transfer lost).
+- **Bytes on the wire < file size.** 5,156,951 bytes recorded towards the server, against a 5,242,880-byte file whose hash was verified on both ends in LAB 14. Fewer bytes than the payload is consistent with the capture gap documented in LAB 14 (packets the capture missed, not data the transfer lost): after TCP reassembly the capture holds 5,149,685 of the 5,243,125 request bytes (headers + file), exactly 93,440 short, the size of that one unrecovered gap.
 
 ## 5. From flow to packets
 
@@ -158,10 +158,29 @@ The false positive is gone and every true positive survived. A tuning change is 
 - **An alert is a pointer.** The conclusion comes from the flow, the protocol records and the packets behind it.
 - **`flow_id` is the join key** between detection and evidence; without it, correlation falls back to guessing by time and port.
 - **Know what the sensor did not see.** Truncated bodies and capture gaps limit what can be stated.
-- **Tune narrowly and re-test both ways.** Suppress a known source rather than weaken the rule, then re-run known-bad evidence to prove nothing was lost.
+- **Tune narrowly and re-test both ways.** Suppress a known source rather than weaken the rule, then re-run known-bad evidence to confirm nothing was lost.
 - **Keep runs clean.** Appending logs silently doubled every count; one run per output folder keeps numbers defensible.
 
 ## 9. Lab state after this lab
 
 - Kali: outputs in `~/lab23/` (`eve.json`, `benigno.pcap`, `tuning.config`, test folders). Local test web server and `tcpdump` stopped. Live Suricata not running.
 - Windows VM: unchanged (not used in this lab).
+
+---
+
+## 10. Verification Q&A
+
+1. **What links an alert to its packets?**
+   The `flow_id`: the alert, the `http`, `fileinfo` and `flow` events in `eve.json` share it. The flow's 5-tuple and start time then select the same 240 packets in the PCAP.
+2. **Why is the alert 43 s later than the start of the upload?**
+   The rule fires on the HTTP request headers, and the client opened the connection 43 s before sending them. Alert time marks detection, not the start of the activity.
+3. **What does `TRUNCATED` at 102,400 bytes in `fileinfo` mean?**
+   The sensor inspected only the start of the 5 MiB body. The file's full content cannot be taken from that record.
+4. **How was the false positive removed without losing detections?**
+   A suppression for the benign source only, then both re-tests: benign traffic 1 → 0 alerts, the LAB 14 evidence still 16 → 16.
+
+---
+
+## 11. References
+
+Suricata User Guide ("Eve JSON Output", "Global-Thresholds" (suppress)) · NIST SP 800-61 (incident handling, detection and analysis) · NIST SP 800-92 (log management) · RFC 3227.
