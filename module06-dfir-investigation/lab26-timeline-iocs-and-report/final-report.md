@@ -21,7 +21,7 @@ On 2026-12-03 the workstation `DESKTOP-2F965T3` (`192.168.56.101`) communicated 
 
 Customer data **left the workstation**. The investigation found no evidence of other affected hosts, but the sensor could only see traffic to or from itself, so this is **not** evidence that none exist.
 
-**Priority actions:** isolate `DESKTOP-2F965T3`, block `update-cdn.example` / `192.168.56.102:8080`, collect host evidence (PowerShell logs, `%TEMP%`, `hosts` file) before reimaging, and treat the customer list as disclosed.
+**Priority actions:** isolate `DESKTOP-2F965T3`, block `update-cdn.example` / `192.168.56.102:8080`, collect host evidence (PowerShell logs, temporary folders, the `hosts` file) before reimaging, and treat the customer list as disclosed.
 
 ---
 
@@ -72,7 +72,7 @@ Published in [`lab25-investigating-from-the-alert/evidence/`](../lab25-investiga
 
 **F1 — Script downloaded with PowerShell.** At 17:45:17.757 the workstation requested `GET /static/update.ps1` from `update-cdn.example:8080` with the User-Agent `WindowsPowerShell/5.1.19041.7844` and received a 114-byte script. *Evidence:* PCAP frame 4 onward; alert sid 9000001; rebuilt file hash.
 
-**F2 — Periodic check-ins (beacon).** Twelve `GET /api/v1/ping?id=DESKTOP-2F965T3` requests between 17:52:46 and 17:54:52, spaced 10.2–14.2 s, each answered with the same 6-byte `sleep`. Each conversation is the same size (10 packets, 405 B out / 498 B in). *Evidence:* PCAP; 12 × sid 9000001; 2 × sid 9000002 (threshold rule).
+**F2 — Periodic check-ins (beacon).** Twelve `GET /api/v1/ping?id=DESKTOP-2F965T3` requests between 17:52:46 and 17:54:52, spaced 10.2–14.2 s, each answered with the same 6-byte `sleep`. Each conversation is the same size (10 packets: 498 B to the server, 405 B back). *Evidence:* PCAP; 12 × sid 9000001; 2 × sid 9000002 (threshold rule).
 
 **F3 — Hostname disclosed by the beacon.** The `id` parameter carries `DESKTOP-2F965T3`, identifying the workstation independently of its IP address.
 
@@ -162,7 +162,7 @@ The two false inferences are the main lesson of this case: the tempting story "o
 
 1. Isolate `DESKTOP-2F965T3` from the network.
 2. Block `update-cdn.example` and `192.168.56.102:8080` at the egress firewall and DNS layer.
-3. Collect host evidence **before** reimaging: memory, PowerShell event logs (4103/4104), `%TEMP%`, the `hosts` file, `Documents\clientes-export.csv`.
+3. Collect host evidence **before** reimaging: memory, PowerShell event logs (4103/4104), temporary folders where downloaded scripts land (e.g. `%TEMP%`), the `hosts` file, and any local copy of the uploaded customer list.
 
 **Short term (eradication and recovery)**
 
