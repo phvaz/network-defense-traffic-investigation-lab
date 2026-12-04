@@ -19,7 +19,7 @@ All times **UTC**. Reference clock: the sensor's capture clock (Kali, `lab24-inc
 | 10 | 17:55:51 *(host)* | Nmap started on the victim | H | Ground truth only |
 | 11 | 17:55:53.126 | ARP sweep starts: 510 requests from `.101` for 254 addresses of `192.168.56.0/24` | P | Evidence |
 | 12 | 17:55:57.231 | ARP sweep ends (4.1 s) | P | Evidence |
-| 13 | 17:55:57.399 | 100 TCP SYNs to `.102` start (window 1024, TTL 37–46, source port 54716) | P | Evidence |
+| 13 | 17:55:57.399 | 100 TCP SYNs to `.102` start (window 1024, TTL 37–59, source port 54716) | P | Evidence |
 | 14 | 17:55:57.416 | **Alert** sid 9000003 Nmap raw SYN window 1024 | S | Evidence |
 | 15 | 17:55:57.459 | Last SYN probe (100 probes in 60 ms); only 8080 answers SYN/ACK | P | Evidence |
 | 16 | 17:55:58 *(host)* | Nmap finished: 3 hosts up | H | Ground truth only |

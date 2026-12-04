@@ -15,7 +15,7 @@ The goal is **not** to become a network administrator. It is to understand netwo
 Every lab follows the same discipline used in my forensic investigations:
 
 - **Observed fact → technical interpretation → conclusion.** Findings carry exactly the strength the evidence permits ("consistent with", not "proves").
-- **Evidence integrity.** Every packet capture is saved and SHA-256 hashed immediately, with a hash manifest so results can be verified independently.
+- **Evidence integrity.** Every packet capture is saved and SHA-256 hashed immediately. Every published capture ships with a hash manifest so results can be verified independently (captures that would expose the home network are kept private and only their hashes are published).
 - **Troubleshooting is documented, not hidden.** Failures, hypotheses, and how each one was verified are part of the record.
 
 ---
@@ -25,27 +25,27 @@ Every lab follows the same discipline used in my forensic investigations:
 | Module | Focus | Main tools | Status |
 |---|---|---|---|
 | [**00 — Lab Environment**](module00-lab-environment/) | VMs, VirtualBox network modes, isolation | VirtualBox | ✅ Complete |
-| [**01 — Networking Fundamentals**](module01-networking-fundamentals/) | IPv4, subnetting, MAC, ARP, ICMP, DHCP, DNS, TCP/UDP | `ip`, `ipconfig`, Wireshark | ✅ Complete |
-| [**02 — Network Architecture**](module02-network-architecture/) | VLANs, trunking, inter-VLAN routing, NAT, ACLs | Cisco Packet Tracer | ✅ Complete |
-| [**03 — Traffic Analysis**](module03-traffic-analysis/) | PCAP analysis, TCP/TLS handshakes, DNS, HTTP, C2/exfiltration patterns | Wireshark | ✅ Complete |
+| [**01 — Networking Fundamentals**](module01-networking-fundamentals/) | IPv4, subnetting, MAC, ARP, ICMP, DNS, TCP/UDP, ports | `ip`, `ipconfig`, Wireshark | ✅ Complete |
+| [**02 — Network Architecture**](module02-network-architecture/) | VLANs, trunking, inter-VLAN routing, ACLs, DHCP, NAT | Cisco Packet Tracer | ✅ Complete |
+| [**03 — Traffic Analysis**](module03-traffic-analysis/) | PCAP analysis, TCP in depth, HTTP, TLS metadata, scan/C2/exfiltration patterns | Wireshark | ✅ Complete |
 | [**04 — Network Reconnaissance**](module04-network-reconnaissance/) | Host discovery, port/service/OS detection, exposure mapping | Nmap | ✅ Complete |
-| [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables/UFW, Suricata | ✅ Complete |
+| [**05 — Network Defense**](module05-network-defense/) | Firewalling, IDS rules, alert triage, alert ↔ PCAP correlation | nftables, Suricata | ✅ Complete |
 | [**06 — DFIR Network Investigation**](module06-dfir-investigation/) | Simulated incident: timeline, IOCs, hypotheses, formal report | All of the above | ✅ Complete |
 
 ---
 
 ## Target architecture
 
-The corporate network to be built and investigated:
+The corporate network built in Module 02 (Cisco Packet Tracer):
 
 | Segment | VLAN | Hosts |
 |---|---|---|
-| Administration | 10 | Admin workstation |
+| Administration | 10 | Two admin workstations |
 | Employees | 20 | Two workstations |
-| Servers | 30 | Ubuntu Server |
+| Servers | 30 | One server (static address) |
 | Guests | 40 | Guest workstation |
 
-With switching, routing, a firewall, IPv4 addressing, DHCP, DNS, NAT, ACLs, and traffic monitoring. The design is documented in Module 02.
+With a switch, router-on-a-stick inter-VLAN routing, IPv4 addressing, DHCP, ACLs between segments, and NAT to a simulated ISP. The design is documented in Module 02. Host firewalling and traffic monitoring (IDS) are built later, on the VirtualBox lab, in Module 05.
 
 ---
 

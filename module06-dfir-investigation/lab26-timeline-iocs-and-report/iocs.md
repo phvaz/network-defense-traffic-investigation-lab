@@ -15,7 +15,7 @@ Lab-only indicators. `192.168.56.0/24` is a VirtualBox host-only network and `.e
 | HTTP header | `Server: nginx` | Self-declared by the attacker server; **not** a reliable identifier | Low |
 | Behaviour | 12 GET requests, 10–14 s apart, identical 6-byte reply `sleep` | Beacon with jitter | High |
 | Behaviour | POST of ~143 kB with ~94:1 out/in byte ratio | Exfiltration shape | High |
-| Behaviour | TCP SYN, window **1024**, TTL 37–46, from a host whose normal TTL is 128 | Nmap raw SYN scan | High |
+| Behaviour | TCP SYN, window **1024**, TTL 37–59, from a host whose normal TTL is 128 | Nmap raw SYN scan | High |
 | Behaviour | ~2 ARP requests per address across a whole /24 within 4 s | Host discovery sweep | High |
 
 ## Files (SHA-256)

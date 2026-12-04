@@ -8,9 +8,9 @@ Implement defensive and monitoring controls, and identify potentially malicious 
 
 ## Scope
 
-Firewall fundamentals · stateful inspection · iptables/nftables · UFW · ACLs · NAT · IDS vs IPS · signature-based detection · network security monitoring · Suricata rules and alert logs · correlating alerts with PCAPs.
+Host firewall fundamentals (nftables) · default deny · stateless vs stateful filtering (conntrack) · logging drops · IDS with Suricata and ET Open · signature-based detection · writing and tuning custom rules · network security monitoring · `fast.log` and `eve.json` · alert triage · correlating alerts with PCAPs (`flow_id`).
 
-**Main tools:** Linux firewalling (nftables/UFW), Suricata.
+**Main tools:** nftables, Suricata.
 
 ---
 

@@ -141,9 +141,26 @@ The exceptions this module added are gone and verified from the network side. Na
 - **Unauthenticated does not mean uninformative.** Protocol handshakes answer questions before any login.
 - **State the coverage of every scan.** "Only 445 was open" was true for 1,000 ports and false for 65,535.
 - **Confirm from both sides.** A network scan and the host's own socket table are independent sources; agreement strengthens the conclusion.
-- **Close what you open, and prove it.** An exception is finished only when its removal is verified from the outside.
+- **Close what you open, and verify it.** An exception is finished only when its removal is verified from the outside.
 
 ## 9. Lab state after this lab (end of Module 04)
 
 - Windows VM: `LAB17-445` and `LAB17-8080` **removed**; `ICMPv4-In` disabled; Delivery Optimization (7680) left at default.
 - Kali: no listening TCP services.
+
+---
+
+## 10. Verification Q&A
+
+1. **How was SMB's configuration learned without a password?**
+   The NSE scripts `smb-protocols`, `smb2-security-mode` and `smb2-time` only use the SMB negotiation, which happens before authentication. It revealed the dialects (no SMBv1), signing "enabled but not required", and the server time.
+2. **Why was port 7680 not found in the earlier labs?**
+   Earlier scans covered Nmap's top 1,000 ports. 7680 (Delivery Optimization) is outside that list and appeared only with `-p-`. Every scan result is true only for the ports it covered.
+3. **Why compare the Kali scan with `ss` on Kali?**
+   They are independent sources: one from the network, one from the host's own socket table. Both said "nothing listening", which strengthens the conclusion.
+
+---
+
+## 11. References
+
+Nmap Scripting Engine documentation (`smb-protocols`, `smb2-security-mode`, `smb2-time`) · Microsoft Learn, "Overview of Server Message Block signing" · MITRE ATT&CK T1046.

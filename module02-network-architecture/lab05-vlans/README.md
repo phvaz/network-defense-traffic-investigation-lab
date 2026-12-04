@@ -4,7 +4,7 @@
 
 ## Objective
 
-Split one physical switch into two isolated groups using VLANs, and prove the effect with a before/after test: the same four PCs, on the same cables and the same IP network, stop reaching each other across the VLAN boundary once the switch is reconfigured. Then read the switch's MAC address table the way an investigator would.
+Split one physical switch into two isolated groups using VLANs, and demonstrate the effect with a before/after test: the same four PCs, on the same cables and the same IP network, stop reaching each other across the VLAN boundary once the switch is reconfigured. Then read the switch's MAC address table the way an investigator would.
 
 ## Repository contents
 

@@ -42,7 +42,7 @@ Workstation **`10.20.0.45` (WS-FIN-07)** downloaded `NF-e_38211.pdf.exe` from a 
 
 The C2 ordered two actions, and both appear in the capture right after the order:
 
-1. **12:12:10** — a scan of the internal network. The workstation swept all 254 addresses with ARP, probed six live hosts on ports 80, 445 and 3389, and reported the open ports back.
+1. **12:12:10** — a scan of the internal network. The workstation swept the /24 with ARP (253 requests, every address except its own), probed six live hosts on ports 80, 445 and 3389, and reported the open ports back.
 2. **12:19:03** — collection of `clientes_2026.csv` from the file server. The workstation downloaded the file (169,635 bytes) and **14 seconds later uploaded it to the C2**. Both copies were extracted from the capture and have the **same SHA-256**.
 
 The implant was still beaconing at the end of the capture (12:29:45), after the 12:27 antivirus alert. No other workstation showed signs of compromise in this window. Recommendation: isolate WS-FIN-07, block the two external indicators, and treat the customer file as disclosed.
@@ -182,7 +182,7 @@ c747877e640d4e7a801b89fe01a7e9864e0bc2ef6dadaac1a1f3df53217d31f6  upload%3ff=cli
 
 - The file that left the network is **byte-identical** to the file taken from FS01 12 seconds earlier. The C2's own reply confirms the byte count.
 - The file holds 2,400 (fictitious) customer records: name, e-mail, city, credit limit and last four card digits.
-- The upload went to the same host and port as the beacons. This is the LAB 14 pattern (large outbound transfer to the beacon destination), now with the content proven.
+- The upload went to the same host and port as the beacons. This is the LAB 14 pattern (large outbound transfer to the beacon destination), now with the content hash-matched to its source.
 - The request to FS01 carried a valid session cookie and the implant's User-Agent, not the browser's. This is consistent with the implant reusing the logged-in user's access. The user's normal browsing on this host never touched FS01 in the capture window.
 - **Volume:** in the IPv4 Conversations table, `10.20.0.45 → 203.0.113.66` totals 190 kB out vs 15 kB back.
 

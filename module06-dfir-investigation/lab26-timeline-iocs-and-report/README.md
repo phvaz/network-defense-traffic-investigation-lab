@@ -22,3 +22,20 @@ The closing deliverables of the Module 06 case: what [LAB 25](../lab25-investiga
 - A report's value is in its **limits**: the sensor saw one host pair, no host evidence was collected, and that changes what "no other hosts affected" can mean.
 - **Hashes at three points** turned "something was uploaded" into "this customer list left the workstation".
 - **The wire shows what and from where, not which process.** The most natural story was the one the evidence could not confirm.
+
+---
+
+## Verification Q&A
+
+1. **Why does the timeline use only the capture's clock?**
+   Host and server logs differ by about 1 s and are truncated to whole seconds. One reference clock keeps the order of events defensible; host times appear only as corroboration.
+2. **Why are some timeline events marked "ground truth only"?**
+   They are known from staging the incident (LAB 24), not from the network evidence. Marking them shows what a real defender could and could not have concluded.
+3. **Why keep two false inferences in the final report?**
+   "One implant did everything" and "the server is nginx" are natural readings of the data that the evidence does not support. Recording them, with the reason, is part of calibrated reporting.
+
+---
+
+## References
+
+NIST SP 800-61 (incident handling) · NIST SP 800-86 · RFC 3227 · ISO/IEC 27037 · MITRE ATT&CK.
