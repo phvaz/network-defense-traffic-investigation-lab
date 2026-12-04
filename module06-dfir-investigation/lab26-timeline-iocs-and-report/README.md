@@ -6,6 +6,7 @@ The closing deliverables of the Module 06 case: what [LAB 25](../lab25-investiga
 
 | File | Content |
 |---|---|
+| [`final-report.pdf`](final-report.pdf) | The final report as a single PDF (report + timeline and IOCs as appendices), ready to hand over |
 | [`final-report.md`](final-report.md) | Executive summary, scope, architecture, evidence, six technical findings, analysis (evidence vs assumption, ATT&CK mapping), limitations, recommendations, reproducibility commands |
 | [`timeline.md`](timeline.md) | 23 events in UTC on a single reference clock, each with its source and whether it is evidence or ground truth only |
 | [`iocs.md`](iocs.md) | Domain, server, URLs, User-Agent, behaviours, file hashes, and the rules that fired |
