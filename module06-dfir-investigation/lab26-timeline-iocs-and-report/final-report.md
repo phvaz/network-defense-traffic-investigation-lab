@@ -151,7 +151,7 @@ The two false inferences are the main lesson of this case: the tempting story "o
 2. **No host evidence.** No memory image, disk image, PowerShell log or `hosts` file was collected. Process attribution, persistence and execution remain unknown.
 3. **Partial rule coverage.** Only three custom rules ran live. "17 alerts" describes what these rules look for, not everything that happened.
 4. **Clock alignment.** All times use the sensor's clock. The workstation's clock ran about 1 s ahead; host-side times in the timeline are corroboration only.
-5. **Self-staged scenario.** The incident was staged by the author, and the analysis was carried out with AI assistance starting only from the sensor output. Ground truth was used to **grade** the findings after the fact, not to reach them.
+5. **Self-staged scenario.** The incident was staged in LAB 24, so its ground truth was known. Ground truth was used to **grade** the findings after the fact, not to reach them.
 6. **Cleartext protocol.** The whole case was readable because it used HTTP. Over HTTPS, F1–F5 would be reduced to sizes, timing and the TLS SNI (see LAB 13).
 
 ---

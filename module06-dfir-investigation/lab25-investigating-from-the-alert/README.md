@@ -6,8 +6,6 @@
 
 Investigate the incident staged in [LAB 24](../lab24-staging-the-incident/) the way an analyst receives it: **starting from the sensor's alerts**, then following each one to its flow, its packets, and finally the file that left the network. Every conclusion is graded against LAB 24's ground truth, and each one is labelled as **evidence** (seen in the data) or **assumption** (inferred).
 
-*This investigation was carried out with AI assistance at the author's request, from the evidence staged in LAB 24.*
-
 ## Repository contents
 
 | Path | Content |

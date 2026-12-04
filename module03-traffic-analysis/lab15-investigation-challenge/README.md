@@ -4,7 +4,7 @@
 
 ## About this lab
 
-This is a **worked example**, produced with AI assistance at the author's request: a synthetic incident capture, followed by the full analysis written as a technical report. The capture was generated with a script (`scenario/generate_scenario.py`) so that every packet is known and the data is safe to publish:
+This is a **worked example**: a synthetic incident capture, followed by the full analysis written as a technical report. The capture was generated with a script (`scenario/generate_scenario.py`) so that every packet is known and the data is safe to publish:
 
 - All names, addresses and data are fictitious. Internal addresses use RFC 1918 space; external hosts use the RFC 5737 documentation ranges and `example.*` domains (RFC 2606).
 - The "malicious" file is inert text.

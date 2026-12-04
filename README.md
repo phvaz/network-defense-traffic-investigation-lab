@@ -134,10 +134,4 @@ Each lab is self-contained: a write-up, screenshots, and the hashed evidence it 
 
 ---
 
-## How this repository was made
-
-The labs were run hands-on in my own virtual lab: VMs, captures, scans, firewall and IDS rules, and the staged incident. The write-ups were drafted with AI assistance (Claude) and reviewed by me. Two parts were produced mainly by the AI at my request, and are labelled where they appear: the LAB 15 worked example (synthetic capture and its analysis) and the LAB 25–26 investigation of the incident I staged in LAB 24.
-
----
-
 *Network Defense & Traffic Investigation Lab. Built and documented by Paulo Vaz. All activity takes place in an isolated, self-owned virtual lab. No third-party systems are tested and no personal data is published.*

@@ -146,7 +146,7 @@ The unexpected name `intranet.acme.lab` for `.102` is a clue left for LAB 25: th
 - **No DNS on the wire.** The domain was resolved from the `hosts` file, so the network evidence shows the name only in HTTP headers.
 - **Clocks are not formally synchronised.** Host and server timestamps differ by up to about 1 s (the beacon "started" at 17:52:47 on the host but was logged at 17:52:46 by the server). Both are truncated to whole seconds, so this is within rounding, but the timeline in LAB 26 will use the PCAP's timestamps as the single reference clock.
 - **The sensor sees only what reaches Kali.** With VirtualBox's default promiscuous-mode setting (Deny), the host-only network does not copy other VMs' unicast traffic to Kali, so scan probes to other addresses are visible only as ARP broadcasts, not as TCP packets.
-- **Ground truth is known.** The incident was staged by the author; the LAB 25–26 investigation was carried out with AI assistance, starting only from the sensor output. LAB 25 deliberately starts from the alerts and must reach each conclusion from evidence, recorded with calibrated language, as if this table did not exist.
+- **Ground truth is known.** The incident was staged here, so what really happened is on record. LAB 25 deliberately starts from the alerts and must reach each conclusion from evidence, recorded with calibrated language, as if this table did not exist.
 
 ---
 
