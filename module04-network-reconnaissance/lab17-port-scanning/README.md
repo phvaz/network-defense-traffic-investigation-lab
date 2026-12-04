@@ -54,7 +54,7 @@ $ sudo nmap 192.168.56.101
 **Prediction:** mostly open, a good share filtered, a few closed.
 **Result:** **0 open, 0 closed, 1000 filtered** in 30.02 s.
 
-The default firewall drops every unsolicited inbound probe silently. This is the same behaviour seen from the victim's side in LAB 14 (2,000 SYNs, zero replies), now seen from the scanner's side. The 30 s is the cost of silence: with no reply on any port, Nmap waits and retries before giving up on each one.
+The default firewall drops every unsolicited inbound probe silently. This is the same behaviour analysed in the LAB 14 capture (2,000 SYNs, zero replies), now seen in Nmap's own output. The 30 s is the cost of silence: with no reply on any port, Nmap waits and retries before giving up on each one.
 
 ## 4. Producing the port states
 
@@ -152,3 +152,22 @@ Two takeaways:
 
 - Windows VM rules `LAB17-445` and `LAB17-8080`: **enabled**, scoped to `192.168.56.102` (remove with `Remove-NetFirewallRule -DisplayName "LAB17-445","LAB17-8080"`).
 - Windows VM rule `ICMPv4-In`: disabled (from LAB 16).
+
+---
+
+## 9. Verification Q&A
+
+1. **What is the difference between `open`, `closed` and `filtered`?**
+   `open`: the port answered SYN/ACK (445 after its rule). `closed`: the host answered RST (8080 on Kali). `filtered`: no answer at all, so Nmap cannot tell (every port behind the default Windows firewall, and 8080 on Windows even with a rule).
+2. **Why was the same empty port 8080 `filtered` on Windows but `closed` on Linux?**
+   Linux answers a SYN to an empty port with RST. Windows sent nothing back, which is consistent with its firewall's stealth behaviour. The state depends on the target OS, not only on the rules.
+3. **Why does a SYN scan use 3 packets per open port and a connect scan 4?**
+   SYN scan: SYN → SYN/ACK → RST from the scanner, so the handshake never completes. Connect scan: SYN → SYN/ACK → ACK (completed by the OS) → RST.
+4. **What in the probe points to Nmap rather than an ordinary client?**
+   The raw SYN had window 1024 and only an MSS option, unlike the operating system's own SYNs (window 64240 with several options).
+
+---
+
+## 10. References
+
+Nmap Reference Guide, "Port Scanning Basics" and "Port Scanning Techniques" · RFC 9293 (TCP) · MITRE ATT&CK T1046 (Network Service Discovery).

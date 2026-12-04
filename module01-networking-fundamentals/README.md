@@ -34,5 +34,5 @@ OSI and TCP/IP models · IPv4 · private vs public addresses · subnetting, CIDR
 - **Middleboxes can answer on someone else's behalf.** The VirtualBox NAT hid the real path from traceroute and rewrote the TTL; the real path (9 hops) was only visible from the host.
 - **Absence in a capture is not absence of the event.** An incomplete capture was caught by cross-checking against the `tracert` output.
 - **A packet's source address is a claim, not proof.** A TCP `RST` "from" a remote server was *consistent with* local generation by the NAT, based on timing.
-- **Every open port has an owner.** `netstat -ano` gives a PID; `tasklist /svc` turns it into a program and a service. A default Windows VM listened on 10 ports (all built-in components); a default Kali on none.
+- **Every open port has an owner.** `netstat -ano` gives a PID; `tasklist /svc` turns it into a program and a service. A default Windows VM listened on 11 ports (all built-in components); a default Kali on none.
 - **The client is the side with the ephemeral port.** All active connections on the Windows VM were outbound HTTPS from built-in services, leaving through the NAT adapter.

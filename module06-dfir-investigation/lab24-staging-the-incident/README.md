@@ -146,7 +146,7 @@ The unexpected name `intranet.acme.lab` for `.102` is a clue left for LAB 25: th
 - **No DNS on the wire.** The domain was resolved from the `hosts` file, so the network evidence shows the name only in HTTP headers.
 - **Clocks are not formally synchronised.** Host and server timestamps differ by up to about 1 s (the beacon "started" at 17:52:47 on the host but was logged at 17:52:46 by the server). Both are truncated to whole seconds, so this is within rounding, but the timeline in LAB 26 will use the PCAP's timestamps as the single reference clock.
 - **The sensor sees only what reaches Kali.** With VirtualBox's default promiscuous-mode setting (Deny), the host-only network does not copy other VMs' unicast traffic to Kali, so scan probes to other addresses are visible only as ARP broadcasts, not as TCP packets.
-- **Ground truth is known.** The person investigating also staged the incident. LAB 25 deliberately starts from the alerts and must reach each conclusion from evidence, recorded with calibrated language, as if this table did not exist.
+- **Ground truth is known.** The incident was staged by the author; the LAB 25–26 investigation was carried out with AI assistance, starting only from the sensor output. LAB 25 deliberately starts from the alerts and must reach each conclusion from evidence, recorded with calibrated language, as if this table did not exist.
 
 ---
 
@@ -155,6 +155,23 @@ The unexpected name `intranet.acme.lab` for `.102` is a clue left for LAB 25: th
 - Staging an incident yourself gives a **ground truth** to grade the investigation against: every claim in LAB 25 can be checked against this table.
 - Hash files at the source **before** they move (`Get-FileHash` before the upload) and at the destination; the match is what turns "a file was sent" into "this file was sent".
 - Keep evidence files small enough for the capture point to keep up; LAB 14 showed what happens otherwise.
+
+---
+
+## 7. Verification Q&A
+
+1. **Why stage the incident instead of analysing someone else's capture?**
+   It gives a ground truth: every conclusion in LAB 25 can be graded against what really happened, including the ones the network evidence cannot reach.
+2. **Why hash the customer file before it left the victim?**
+   A hash at the source, on the wire (LAB 25) and at the destination turns "a file was sent" into "this file was sent". The three must match.
+3. **Why do the victim and server times differ by about 1 s?**
+   The clocks were not formally synchronised and both logs truncate to whole seconds. The investigation therefore uses one reference clock, the capture's.
+
+---
+
+## 8. References
+
+NIST SP 800-61 (incident handling) · RFC 3227 (evidence collection) · ISO/IEC 27037 (identification, collection and preservation of digital evidence) · MITRE ATT&CK.
 
 ---
 

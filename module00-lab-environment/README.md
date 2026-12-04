@@ -77,7 +77,7 @@ $ ping -c 2 192.168.56.101
 |---|---|---|
 | **NAT** | A private "router" for each VM, used to reach the internet through the host | Each VM gets its **own isolated** NAT. Kali and Windows both received `10.0.2.15` with no conflict, and they could **not** reach each other. |
 | **Host-only** | A private network **shared** by the VMs and the host, with no internet | Both VMs joined `192.168.56.0/24` and reached each other. |
-| **NAT Network** | A NAT shared by several VMs (closer to a real office network) | Not used yet. Candidate for later modules. |
+| **NAT Network** | A NAT shared by several VMs (closer to a real office network) | Not used in this lab. Host-only was enough for every module. |
 
 **Why Host-only for the lab:** it lets the VMs talk to each other while keeping all test traffic (scans, captures, simulated attacks) off the internet and off the physical home network.
 
@@ -89,7 +89,7 @@ $ ping -c 2 192.168.56.101
 
 - All testing targets only the VMs in this lab.
 - The Host-only network has no route to the internet.
-- The host's public IP, home network addresses, and ISP DNS resolver address are **not** published. Where they appear in a capture, a sanitised derivative is published instead (see LAB 02, Section 7).
+- The host's public IP, ISP addresses (DNS resolver, provider routers) and home hardware identifiers are **not** published. Where they appear in a capture, a sanitised derivative or only a hash is published instead (see LAB 02, Section 7, and LAB 03). Private RFC 1918 addresses of the home LAN (`192.168.x.x`) appear where a lab needs them; they are not reachable from the internet and identify nothing.
 
 ---
 

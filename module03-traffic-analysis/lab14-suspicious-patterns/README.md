@@ -203,7 +203,11 @@ Integrity of the transfer:
 **Two details in the timing:**
 
 - The connection was opened at 21:17:28.86. The first byte of the request only left 43 s later, then the 5 MiB crossed in about 0.5 s. The delay happened on the client before sending, not in the network. This is consistent with PowerShell 5.1 preparing the request, but the capture alone cannot say what the client was doing.
-- **The capture is incomplete.** Three segments of the upload (frames 2246, 2261, 2334; 221,920 bytes, about 4 %) are missing, so Wireshark marks them "previous segment not captured". There are no retransmissions, and the server received the full file (hash match), so the data did cross the network. The gap is on the capture side: `tcpdump` did not record some very large segments arriving in a burst. This repeats the LAB 11 lesson: what the capture saw is not always everything that passed. It also means this file **could not** be rebuilt from the capture with Export Objects, unlike LAB 12.
+- **The capture is incomplete.** Wireshark flags three gaps in the upload ("previous segment not captured" at frames 2246, 2261 and 2334), but they are not the same kind of gap:
+  - The gaps before frames **2261** and **2334** were **real losses that TCP repaired**. The first was followed by three duplicate ACKs (frames 2266, 2271, 2278) and a fast retransmission (frames 2280–2286); the second was retransmitted about 0.33 s later (frames 2338–2360). After reassembly, those bytes are all present in the capture.
+  - The gap before frame **2246** (93,440 bytes, about **1.8 %** of the upload) was **never retransmitted** and is missing from the capture for good. Since the server received the full file (hash match), the data did cross the network. This is consistent with `tcpdump` not recording some very large segments arriving in a burst, i.e. a capture-side gap.
+
+  This repeats the LAB 11 lesson: what the capture saw is not always everything that passed. It also means this file **could not** be rebuilt from the capture with Export Objects, unlike LAB 12.
 
 ---
 
@@ -215,7 +219,7 @@ Integrity of the transfer:
 | 2 | The victim's firewall dropped the probes silently (ports `filtered`) | High: no `RST` or `SYN/ACK` in the capture; nmap output agrees |
 | 3 | `192.168.56.101` checked in with `192.168.56.102:8081` 12 times at about 10.2 s intervals, by a PowerShell client | High for the pattern; the User-Agent is client-controlled |
 | 4 | 5,242,880 bytes were sent from `.101` to the same C2 host and port at 21:18:12 UTC; the copy received is identical to the original | High: Conversations table and matching SHA-256 on both ends |
-| 5 | The capture is missing about 4 % of the upload's bytes | High: 3 gaps, no retransmissions, receiver hash intact |
+| 5 | The capture is missing about 1.8 % of the upload's bytes (93,440 B) | High: 1 unrecovered gap, 2 other gaps repaired by TCP retransmission, receiver hash intact |
 
 ---
 
@@ -243,6 +247,6 @@ In Wireshark:
 - Scan: `tcp.flags.syn == 1 && tcp.flags.ack == 0 && ip.dst == 192.168.56.101` → 2,000 packets.
 - Beacons: `frame contains "GET /beacon"` + `Ctrl+Alt+6` → 12 packets, about 10.2 s apart.
 - Upload: Statistics → Conversations → TCP, sort by Bytes.
-- Capture gaps: `tcp.analysis.lost_segment` → 3 packets.
+- Capture gaps: `tcp.analysis.lost_segment` → 3 packets; `tcp.analysis.retransmission` → 15 packets (1 of them a fast retransmission) that fill two of those gaps.
 
 **References:** RFC 9293 (TCP), Nmap Reference Guide (port scanning techniques), MITRE ATT&CK T1046 (Network Service Discovery), T1071.001 (Application Layer Protocol: Web Protocols), T1041 (Exfiltration Over C2 Channel).

@@ -76,7 +76,7 @@ Published in [`lab25-investigating-from-the-alert/evidence/`](../lab25-investiga
 
 **F3 — Hostname disclosed by the beacon.** The `id` parameter carries `DESKTOP-2F965T3`, identifying the workstation independently of its IP address.
 
-**F4 — Subnet discovery and port scan.** 510 ARP requests for 254 addresses in 4.1 s (17:55:53–57), followed by 100 TCP SYNs to the server in 60 ms with window 1024 and TTLs of 37–46. The workstation's own TCP traffic uses TTL 128 and window 64240, so the probes were crafted outside the operating system's TCP stack, which matches Nmap's raw SYN scan. Port 8080 answered; the workstation never completed or reset that connection, so the server retransmitted its SYN/ACK five times. *Evidence:* PCAP; 1 × sid 9000003; 100 flows from source port 54716 in `eve.json`.
+**F4 — Subnet discovery and port scan.** 510 ARP requests for 254 addresses in 4.1 s (17:55:53–57), followed by 100 TCP SYNs to the server in 60 ms with window 1024 and TTLs of 37–59. The workstation's own TCP traffic uses TTL 128 and window 64240, which is consistent with probes crafted outside the operating system's TCP stack, as Nmap's raw SYN scan does. Port 8080 answered; the workstation never completed or reset that connection, so the server retransmitted its SYN/ACK five times. *Evidence:* PCAP; 1 × sid 9000003; 100 flows from source port 54716 in `eve.json`.
 
 **F5 — Customer data uploaded.** At 18:03:44 the workstation sent `POST /api/v1/sync` with a 143,393-byte body, answered `200 ok`. The flow (`flow_id 2015679503187622`) moved 149,292 B out and 1,590 B back (≈ 94:1). The body, rebuilt from the PCAP, is a CSV of 3,000 customer records (`id, name, e-mail, value`). *Evidence:* PCAP; `eve.json` flow/http events; rebuilt file whose SHA-256 equals both endpoint hashes.
 
@@ -128,7 +128,7 @@ Full list in [`iocs.md`](iocs.md). Key indicators:
 
 The two false inferences are the main lesson of this case: the tempting story "one implant did everything" is **consistent with** the network data, but nothing in that data **shows** it. In a real case only host evidence could settle it.
 
-**Unexplained observation.** During the scan, Nmap on the workstation named `192.168.56.102` as `intranet.acme.lab`. That name never appears on the wire. It comes from an older line in the workstation's `hosts` file (added in LAB 13). This is a host-side artefact, recorded here because it shows the `hosts` file maps the same server under more than one name.
+**Side observation (host-side artefact).** During the scan, Nmap on the workstation named `192.168.56.102` as `intranet.acme.lab`. That name never appears on the wire. It comes from an older line in the workstation's `hosts` file (added in LAB 13). This is a host-side artefact, recorded here because it shows the `hosts` file maps the same server under more than one name.
 
 **Mapping to MITRE ATT&CK** (based on observed behaviour, not on a recovered implant):
 
@@ -151,7 +151,7 @@ The two false inferences are the main lesson of this case: the tempting story "o
 2. **No host evidence.** No memory image, disk image, PowerShell log or `hosts` file was collected. Process attribution, persistence and execution remain unknown.
 3. **Partial rule coverage.** Only three custom rules ran live. "17 alerts" describes what these rules look for, not everything that happened.
 4. **Clock alignment.** All times use the sensor's clock. The workstation's clock ran about 1 s ahead; host-side times in the timeline are corroboration only.
-5. **Self-staged scenario.** The analyst also staged the incident. Ground truth was used to **grade** the findings after the fact, not to reach them.
+5. **Self-staged scenario.** The incident was staged by the author, and the analysis was carried out with AI assistance starting only from the sensor output. Ground truth was used to **grade** the findings after the fact, not to reach them.
 6. **Cleartext protocol.** The whole case was readable because it used HTTP. Over HTTPS, F1–F5 would be reduced to sizes, timing and the TLS SNI (see LAB 13).
 
 ---

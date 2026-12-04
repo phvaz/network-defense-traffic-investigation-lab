@@ -174,3 +174,22 @@ The single line is consistent with an Nmap raw SYN scan from `192.168.56.101`. I
 
 - Kali: Suricata 8.0.8, ET Open rules, `/etc/suricata/enable.conf` enabling sid 2009582. Suricata was run manually in the foreground; stop it with `Ctrl+C`.
 - Windows VM: unchanged.
+
+---
+
+## 10. Verification Q&A
+
+1. **Why did the first scan raise no alert?**
+   The ET Open rule for it (sid 2009582) ships disabled. Installed rules are not all active rules.
+2. **Why was there still no alert after enabling it?**
+   The rule matches `$EXTERNAL_NET -> $HOME_NET`. The scanner was inside `HOME_NET`, so the rule did not apply. Setting `EXTERNAL_NET` to `any` made it fire.
+3. **Why one alert for about 1,000 SYNs?**
+   The rule's `threshold` limits it to one alert per destination per minute. The alert says "a scan happened"; the detail is in the PCAP.
+4. **Why enable the rule in `enable.conf` instead of editing the rules file?**
+   `suricata-update` regenerates the rules file and would overwrite a manual edit. `enable.conf` survives updates.
+
+---
+
+## 11. References
+
+Suricata User Guide ("Rules Format", "Thresholding", "Rule Management with suricata-update", "Eve JSON Output") · Emerging Threats Open ruleset documentation · MITRE ATT&CK T1046.

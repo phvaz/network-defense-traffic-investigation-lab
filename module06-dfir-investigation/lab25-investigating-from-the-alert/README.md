@@ -6,6 +6,8 @@
 
 Investigate the incident staged in [LAB 24](../lab24-staging-the-incident/) the way an analyst receives it: **starting from the sensor's alerts**, then following each one to its flow, its packets, and finally the file that left the network. Every conclusion is graded against LAB 24's ground truth, and each one is labelled as **evidence** (seen in the data) or **assumption** (inferred).
 
+*This investigation was carried out with AI assistance at the author's request, from the evidence staged in LAB 24.*
+
 ## Repository contents
 
 | Path | Content |
@@ -53,7 +55,7 @@ To-server vs to-client is **≈ 94 : 1**. A workstation normally downloads more 
 
 The alert time (18:03:44.167) is **1.09 s after** the flow started (18:03:43.076): the TCP handshake completed at once, then the client sat idle for about a second before sending the request headers. The alert fires on the headers, not on the connection.
 
-`eve.json` also holds **114 flows** in total: 14 HTTP conversations to 8080, plus 100 one-shot TCP flows from source port 54716 (99 `closed`, 1 still `new` at shutdown) — 15 + 99 = 114, since one of the 100 probes also went to 8080.
+`eve.json` also holds **114 flows** in total: 14 HTTP conversations to 8080, plus 100 one-shot TCP flows from source port 54716 (99 `closed`, plus the probe to 8080, still `new` at shutdown): 14 + 100 = 114.
 
 ## 3. Step 3 — Flow → packets
 
@@ -81,11 +83,11 @@ User-Agent on all 14: `Mozilla/5.0 (Windows NT; Windows NT 10.0; pt-BR) WindowsP
 | Phase | Packets | Time (UTC) | What it is |
 |---|---|---|---|
 | ARP sweep | **510** ARP requests for **254** distinct addresses (each asked about twice) | 17:55:53.13 → 17:55:57.23 (4.1 s) | Nmap's host discovery on the local subnet; broadcasts reach Kali, so the whole sweep is visible |
-| SYN probes | **100** SYNs to Kali, all window **1024**, TTL **37–46** (randomised) | 17:55:57.399 → 17:55:57.459 (60 ms) | `--top-ports 100` against the one host whose unicast Kali can see |
+| SYN probes | **100** SYNs to Kali, all window **1024**, TTL **37–59** (randomised) | 17:55:57.399 → 17:55:57.459 (60 ms) | `--top-ports 100` against the one host whose unicast Kali can see |
 
 Compare with the victim's own PowerShell traffic: TTL **128**, window **64240**. The scan packets do not look like the operating system's own TCP stack (LAB 17/20 fingerprint), yet they come from the same IP.
 
-**A side effect worth reading:** the probe to 8080 got a SYN/ACK from Kali, and Kali then **retransmitted that SYN/ACK five times**, at +1, +2, +4, +8 and +16 s (17:55:57.41 → 17:56:28.90, the 31.5 s "duration" of that flow). Nobody answered. Nmap's raw SYN bypasses Windows' TCP stack, so Windows did not expect the SYN/ACK, and its firewall dropped it silently instead of sending a RST. The five retransmissions are the only "retransmissions" in the whole capture.
+**A side effect worth reading:** the probe to 8080 got a SYN/ACK from Kali, and Kali then **retransmitted that SYN/ACK five times**, at +1, +2, +4, +8 and +16 s (17:55:57.41 → 17:56:28.90, the 31.5 s "duration" of that flow). Nobody answered. Nmap's raw SYN bypasses Windows' TCP stack, so Windows did not expect the SYN/ACK. No RST came back, which is consistent with its firewall dropping the SYN/ACK silently. The five retransmissions are the only "retransmissions" in the whole capture.
 
 ## 4. Step 4 — Packets → files (Export Objects)
 
@@ -140,6 +142,25 @@ Two of the "❌" rows are the investigation working: network data showed *what* 
 - **Hashes at three points** (source, wire, destination) are what make "this file left" defensible.
 - **The wire shows what and from where, not who or which process.** Labelling assumptions is what kept two plausible but wrong links (rows 4, 6) out of the findings.
 - **The investigation corrected the person who staged it**: the hostname came from the evidence, not from memory.
+
+---
+
+## 9. Verification Q&A
+
+1. **Why 2 beacon alerts for 12 check-ins?**
+   The rule alerts on the 5th request in a 60 s window and then starts counting again. The 12 requests fell into windows that reached 5 twice (alerts at 17:53:34 and 17:54:42).
+2. **How was the uploaded file shown to be the customer list?**
+   It was rebuilt from the PCAP with Export Objects, and its SHA-256 matched the hash taken on the victim before sending and on the server after receiving.
+3. **Why does `intranet.acme.lab` not appear anywhere in the network evidence?**
+   Nmap's reverse lookup was answered from the victim's `hosts` file, with no packet on the wire. Only host evidence can show it.
+4. **Why are rows 4 and 6 of the evidence table assumptions?**
+   Same host and same User-Agent are consistent with one implant doing everything, but the network cannot show which process sent a packet. In LAB 24 they were in fact separate commands.
+
+---
+
+## 10. References
+
+Suricata User Guide ("Eve JSON Output", "Thresholding") · Wireshark User's Guide ("Export Objects") · NIST SP 800-61 · NIST SP 800-86 (integrating forensic techniques into incident response) · RFC 3227 · MITRE ATT&CK.
 
 ---
 

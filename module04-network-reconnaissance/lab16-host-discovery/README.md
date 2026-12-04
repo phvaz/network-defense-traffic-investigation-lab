@@ -28,7 +28,7 @@ No packet capture was taken: the evidence here is the scanner output itself. Eve
 | Also on the segment | Physical host (VirtualBox host-only adapter) | `192.168.56.1` |
 | Also on the segment | VirtualBox host-only DHCP server | `192.168.56.100` |
 
-Before starting, Kali's NAT adapter (`eth0`, `10.0.2.15`) was confirmed to reach the internet by IP and by name, ruling out the DNS failure seen at the end of Module 03. A side note from that check: `8.8.8.8` answered with **TTL 64**, while a real reply crossing the internet would arrive lower (typically ~115). The VirtualBox NAT engine answers the ping itself, so that TTL describes VirtualBox, not Google. TTL as a clue comes back in LAB 18.
+Before starting, Kali's NAT adapter (`eth0`, `10.0.2.15`) was confirmed to reach the internet by IP and by name, ruling out the name-resolution problem on Kali that had to be fixed before this module started. A side note from that check: `8.8.8.8` answered with **TTL 64**, while a real reply crossing the internet would arrive lower (typically ~115). The VirtualBox NAT engine answers the ping itself, so that TTL describes VirtualBox, not Google. TTL as a clue comes back in LAB 18.
 
 ---
 
@@ -82,7 +82,7 @@ $ sudo nmap -sn -PE --disable-arp-ping 192.168.56.0/24
 | Missing | — | `.1` (physical host) |
 | Duration | 2.48 s | 41.17 s (~16×) |
 
-- The **physical host** disappeared: its firewall drops inbound ICMP echo.
+- The **physical host** disappeared, consistent with its firewall dropping inbound ICMP echo.
 - The **Windows VM answered**, so something on it allowed ping (investigated in section 5).
 - The sweep was ~16× slower: for each of the ~250 empty addresses, Nmap waits for a reply that never comes before giving up, whereas ARP failures resolve quickly on the local segment.
 - The MAC addresses reported in this mode (`00:00:FF:…` "Camtec", `00:00:80:…` "Cray") do not match the ones seen over ARP (`08:00:27:…`). They are recorded as observed but **not relied upon**: they are inconsistent with every other source and most likely a display artefact of this scan mode, not the hosts' real addresses.
@@ -140,7 +140,7 @@ Exactly double. The Windows VM is now invisible to ping and still fully visible 
 | # | Observed fact | Interpretation |
 |---|---|---|
 | 1 | ARP sweep found 4 hosts in every run | On a local segment, ARP discovery is not affected by host firewalls |
-| 2 | Ping sweep missed the physical host from the start | Its firewall drops inbound ICMP echo |
+| 2 | Ping sweep missed the physical host from the start | Consistent with its firewall dropping inbound ICMP echo (no reply of any kind) |
 | 3 | Ping sweep found the Windows VM until a custom rule `ICMPv4-In` was disabled | The VM's exposure to ping came from a manual exception, not from the default configuration |
 | 4 | After the change, ping found 2 hosts and ARP 4 | "No reply to ping" is consistent with a firewalled host, **not** with an absent one |
 | 5 | Ping sweeps took 38–41 s vs ~2.5 s for ARP | Timeouts on silent addresses dominate the cost of ICMP discovery |
@@ -151,8 +151,25 @@ Exactly double. The Windows VM is now invisible to ping and still fully visible 
 - **An attacker outside the segment has no ARP.** Across a router only IP-level probes are left (ICMP, or TCP probes to ports). A host that drops ping can still be found if it answers on a port, which is the subject of LAB 17.
 - **Absence is not evidence of absence.** A host missing from a ping sweep, or from an inventory built on one, may simply be filtering ICMP.
 - **Temporary exceptions should be tracked.** The forgotten `ICMPv4-In` rule is the kind of drift an exposure review (LAB 19) is meant to catch.
-- **The other side of LAB 14.** The 2,000 unanswered SYNs analysed in LAB 14 were an Nmap scan seen from the victim's capture; here the same tool is run from the scanner's side.
+- **The other side of LAB 14.** LAB 14 analysed the 2,000 unanswered SYNs of an Nmap scan as a pattern in a capture; here the same tool is run hands-on to see how it decides what is "up".
 
 ## 9. Lab state after this lab
 
 - Windows VM rule `ICMPv4-In`: **disabled** (kept, can be re-enabled with `Enable-NetFirewallRule -DisplayName "ICMPv4-In"`).
+
+---
+
+## 10. Verification Q&A
+
+1. **Why did the ARP sweep find the physical host when the ping sweep did not?**
+   On a local segment every IPv4 packet needs the target's MAC first, so hosts answer ARP regardless of their IP-level firewall. The host's firewall acted on ICMP echo, not on ARP.
+2. **A host does not answer ping. What can be concluded?**
+   Only that it did not answer ICMP echo. In this lab two hosts that were up (the physical host, then the Windows VM) stayed silent to ping and were still found by ARP. "No reply" is not "not there".
+3. **Why did the ping sweeps take 38–41 s and the ARP sweep about 2.5 s?**
+   Most addresses are empty. With ICMP, Nmap has to wait for a timeout on each silent address; on the local segment, ARP resolves the whole /24 much faster.
+
+---
+
+## 11. References
+
+Nmap Reference Guide, "Host Discovery" · RFC 826 (ARP) · RFC 792 (ICMP) · MITRE ATT&CK T1018 (Remote System Discovery).

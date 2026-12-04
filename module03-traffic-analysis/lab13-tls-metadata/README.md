@@ -123,7 +123,7 @@ Filter `tls.handshake.type == 1` (Client Hello):
 | 19 Client Hellos in 42 s | 19 TLS connections attempted |
 | `key_share (len=1263) X25519MLKEM768` | Post-quantum hybrid key exchange; a 1.2 KB key share per connection |
 | `encrypted_client_hello (len=250)` | ECH extension present, but the real SNI is still sent in clear (no ECH configuration for this site) |
-| `JA4: t13d1516h2_8daaf6152771_a12e6946bbe1` | Client fingerprint, available without decryption |
+| `JA4: t13d1516h2_8daaf6152771_a12e6946bbe1` (frame 4) | Client fingerprint, available without decryption. The value is not identical across all 19 Client Hellos (the extension count varies, `t13d1516` vs `t13d1517`), so one connection's JA4 is not the whole story |
 
 **Size:** the same login and download took **99,834 B** here versus **7,283 B** over HTTP in LAB 12. Each Client Hello is about 1.8 KB, mostly the post-quantum key share, and there were 19 of them. Each server response carried the certificate. Encryption has a visible cost in volume.
 
@@ -144,7 +144,7 @@ No `usuario=`, no `senha=`, no `Set-Cookie`. The only readable strings are `intr
 | Timing of each connection (0 s, 23 s, 38 s, 41 s) | Page and file contents |
 | Bytes per connection and direction | Which connection carried which action |
 | Client fingerprint (JA4) | |
-| That 15 connections ended right after the server's certificate | Why they ended (the alert is encrypted, see 6.3) |
+| That 15 connections ended right after the handshake, before any application data | The certificate and why they ended (in TLS 1.3 both are encrypted, see 6.3) |
 
 ---
 
@@ -185,7 +185,7 @@ Filter `tls.alert_message`:
 
 **Interpretation:** consistent with Edge rejecting a certificate not signed by any authority it trusts (self-signed). After the user clicked "Continue", the browser used the overridden connection for the page actions. The extra connections it opened on its own were still rejected, which is why alerts appear even at 38 s and 41 s.
 
-**Note:** in TLS 1.3 the alert itself is encrypted (`Opaque Type: Application Data`, "Decrypted TLS (2 bytes)"). Without the key log, an observer sees only short connections dying after the certificate. With it, the exact reason is readable.
+**Note:** in TLS 1.3 the alert itself is encrypted (`Opaque Type: Application Data`, "Decrypted TLS (2 bytes)"). So is the server's certificate. Without the key log, an observer sees only short connections dying right after the handshake. With it, the exact reason is readable.
 
 **Investigative value:** repeated `Certificate Unknown` towards one site can indicate a self-signed internal service, a misconfiguration, or TLS interception by an untrusted middlebox.
 
