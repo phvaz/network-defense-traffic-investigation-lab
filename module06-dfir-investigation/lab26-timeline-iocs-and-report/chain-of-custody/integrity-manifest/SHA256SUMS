@@ -1,0 +1,7 @@
+d789b88879e77d8ba34b174c8b24694fc94929771a1e9f5d6b8e5c8099af03cb  module06-dfir-investigation/lab25-investigating-from-the-alert/evidence/lab24-incident.pcap
+78934110d1d994659671980c17fc7795e4032b8bd185547f3701bc22a2e3d946  module06-dfir-investigation/lab25-investigating-from-the-alert/evidence/lab24-fast.log
+83e36bd433c7cce2cad11c35b960f5ced389ec7d8361963e64eeb6d3f207c82c  module06-dfir-investigation/lab25-investigating-from-the-alert/evidence/lab24-eve-no-stats.json
+81ea549e635f17b2ae8d5ebc80eaff6988f4ccadf69a384035133b6c2cc2e257  module05-network-defense/lab22-writing-detection-rules/lab22.rules
+74e763a98154145b3fa24742e88050f9af1eeb55c13f5472cde451daa0417e15  module06-dfir-investigation/lab24-staging-the-incident/screenshots/01-attacker-server-download-beacons-upload.png
+a3f4edc6c4dfaa8847441267fbc989be61244608532ab422e7e1e7b9bb3ff4ad  module06-dfir-investigation/lab24-staging-the-incident/screenshots/02-victim-scan-and-upload-hash.png
+1f232292119c10aae3fffcff31f69c3b7cacad29528d45cd7a72584bb5c9138f  module06-dfir-investigation/lab24-staging-the-incident/site/c2.py

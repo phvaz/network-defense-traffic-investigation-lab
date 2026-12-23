@@ -1,0 +1,5 @@
+# Hashed files must keep their exact bytes: no line-ending conversion on checkout.
+**/evidence/** -text
+module05-network-defense/lab22-writing-detection-rules/lab22.rules -text
+module06-dfir-investigation/lab24-staging-the-incident/site/c2.py -text
+**/SHA256SUMS -text

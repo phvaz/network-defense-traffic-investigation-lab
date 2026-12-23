@@ -17,6 +17,7 @@ Every lab follows the same discipline used in my forensic investigations:
 - **Observed fact → technical interpretation → conclusion.** Findings carry exactly the strength the evidence permits ("consistent with", not "proves").
 - **Evidence integrity.** Every packet capture is saved and SHA-256 hashed immediately. Every published capture ships with a hash manifest so results can be verified independently (captures that would expose the home network are kept private and only their hashes are published).
 - **Troubleshooting is documented, not hidden.** Failures, hypotheses, and how each one was verified are part of the record.
+- **Chain of custody.** [`POP-DFIR-001`](methodology/chain-of-custody/POP-DFIR-001.md) defines how evidence is identified, collected, processed and stored. It is applied to [Module 06](module06-dfir-investigation/lab26-timeline-iocs-and-report/chain-of-custody/), with records made at the time kept apart from those reconstructed later.
 
 ---
 
@@ -78,7 +79,7 @@ With a switch, router-on-a-stick inter-VLAN routing, IPv4 addressing, DHCP, ACLs
 | [**LAB 23 — Alert Triage and PCAP Correlation**](module05-network-defense/lab23-alert-triage-and-pcap-correlation/) | `eve.json` holds 2,013 flows (= LAB 14's conversations); the upload alert traced by `flow_id` to `POST /upload` → 200 and 240 packets in the PCAP; alert 43 s after the conversation started; a staged false positive suppressed by source without losing any LAB 14 detection | Correlation and tuning screenshots |
 | [**LAB 24 — Staging the Incident**](module06-dfir-investigation/lab24-staging-the-incident/) | Incident produced on the lab VMs under a live sensor: script delivery to `%TEMP%`, jittered beacon (10–14 s) to a fake domain, subnet scan, fake customer list uploaded and hash-matched on both ends; 989 packets, 0 dropped, agreed by `tcpdump` and Suricata | Ground-truth table; capture published in LAB 25 |
 | [**LAB 25 — Investigating from the Alert**](module06-dfir-investigation/lab25-investigating-from-the-alert/) | Investigation from the sensor's output only: 17 alerts decomposed by rule threshold; `flow_id` to a 94:1 outbound upload; exfiltrated customer list rebuilt with Export Objects, hash-matched at source, wire and destination; scan read as 510 ARP + 100 raw SYNs; hostname recovered from beacon URLs; evidence vs assumption table graded against ground truth | `lab24-incident.pcap`, `fast.log`, `eve.json` (SHA-256 verified) |
-| [**LAB 26 — Timeline, IOCs and Final Report**](module06-dfir-investigation/lab26-timeline-iocs-and-report/) | The case handed over as an incident responder would: [final report](module06-dfir-investigation/lab26-timeline-iocs-and-report/final-report.md) ([PDF](module06-dfir-investigation/lab26-timeline-iocs-and-report/final-report.pdf)) (findings, ATT&CK, evidence vs assumption, limitations, recommendations, reproducibility), [timeline](module06-dfir-investigation/lab26-timeline-iocs-and-report/timeline.md) in UTC on one clock, [IOCs](module06-dfir-investigation/lab26-timeline-iocs-and-report/iocs.md) | Built on LAB 25's hashed evidence |
+| [**LAB 26 — Timeline, IOCs and Final Report**](module06-dfir-investigation/lab26-timeline-iocs-and-report/) | The case handed over as an incident responder would: [final report](module06-dfir-investigation/lab26-timeline-iocs-and-report/final-report.md) ([PDF](module06-dfir-investigation/lab26-timeline-iocs-and-report/final-report.pdf)) (findings, ATT&CK, evidence vs assumption, limitations, recommendations, reproducibility), [timeline](module06-dfir-investigation/lab26-timeline-iocs-and-report/timeline.md) in UTC on one clock, [IOCs](module06-dfir-investigation/lab26-timeline-iocs-and-report/iocs.md), [chain of custody](module06-dfir-investigation/lab26-timeline-iocs-and-report/chain-of-custody/) | Built on LAB 25's hashed evidence |
 
 ---
 
@@ -100,6 +101,8 @@ With a switch, router-on-a-stick inter-VLAN routing, IPv4 addressing, DHCP, ACLs
 network-defense-traffic-investigation-lab/
 ├── README.md                              ← you are here
 ├── LICENSE
+├── methodology/
+│   └── chain-of-custody/                  ← procedure, registers and form templates
 ├── module00-lab-environment/              ← VMs, network modes, isolation
 ├── module01-networking-fundamentals/
 │   ├── README.md                          ← module overview and lab index
@@ -127,7 +130,9 @@ Each lab is self-contained: a write-up, screenshots, and the hashed evidence it 
 |---|---|
 | RFC 3227 | Evidence collection and order of volatility (ARP cache, live connections, captures) |
 | ISO/IEC 27037 | Identification, collection and preservation of digital evidence (save and hash captures immediately) |
+| ISO/IEC 27041 | Suitability of investigative methods (POP-DFIR-001) |
 | ISO/IEC 27042 | Analysis and interpretation of digital evidence |
+| ISO/IEC 27043 | Incident investigation processes (POP-DFIR-001) |
 | NIST SP 800-86 | Integrating forensic techniques into incident response, with network traffic as a data source |
 | NIST SP 800-61 | Incident handling: detection, analysis, reporting (Modules 05–06) |
 | Protocol RFCs | RFC 826 (ARP), RFC 792 (ICMP), and others per lab, as the technical basis of each analysis |

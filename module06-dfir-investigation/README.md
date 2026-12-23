@@ -14,7 +14,8 @@ Investigate the incident end to end: identify the hosts involved, analyse addres
 
 - [`timeline.md`](lab26-timeline-iocs-and-report/timeline.md): UTC-normalised timeline of events
 - [`iocs.md`](lab26-timeline-iocs-and-report/iocs.md): indicators of compromise
-- [`final-report.md`](lab26-timeline-iocs-and-report/final-report.md): Executive Summary · Investigation Scope · Network Architecture · Evidence Collected · Technical Findings · Timeline of Events · Indicators of Compromise · Analysis and Interpretation · Limitations · Recommendations · Technical Reproducibility
+- [`final-report.md`](lab26-timeline-iocs-and-report/final-report.md): Executive Summary · Investigation Scope · Network Architecture · Evidence Collected · Technical Findings · Timeline of Events · Indicators of Compromise · Analysis and Interpretation · Limitations · Recommendations · Technical Reproducibility · Chain of Custody
+- [`chain-of-custody/`](lab26-timeline-iocs-and-report/chain-of-custody/): evidence inventory, custody and processing records, integrity manifest and open gaps, following [`POP-DFIR-001`](../methodology/chain-of-custody/POP-DFIR-001.md)
 
 ## Labs
 
