@@ -5,8 +5,9 @@
 | **Case** | Module 06 simulated incident (staged in [LAB 24](../lab24-staging-the-incident/), investigated in [LAB 25](../lab25-investigating-from-the-alert/)) |
 | **Incident date** | 2026-12-03, 17:45–18:04 UTC |
 | **Report date** | 2026-12-03 |
+| **Revision** | 2026-12-23: chain of custody annex added (§12). Findings and conclusions unchanged |
 | **Classification** | Lab exercise. All addresses, domains and data are synthetic |
-| **Companion files** | [`timeline.md`](timeline.md) · [`iocs.md`](iocs.md) |
+| **Companion files** | [`timeline.md`](timeline.md) · [`iocs.md`](iocs.md) · [chain of custody annex](chain-of-custody/README.md) |
 
 ---
 
@@ -58,13 +59,13 @@ Segment: `192.168.56.0/24` host-only network, no router, no DNS server observed.
 
 | Item | Description | SHA-256 | Integrity |
 |---|---|---|---|
-| `lab24-incident.pcap` | 989 frames, 221,492 bytes, 17:45:17.755 → 18:03:44.237 | `d789b88879e77d8ba34b174c8b24694fc94929771a1e9f5d6b8e5c8099af03cb` | Hashed after `tcpdump` exited; re-verified after transfer (`sha256sum -c`: OK). 0 packets dropped by kernel |
-| `lab24-fast.log` | 17 Suricata alerts | `78934110d1d994659671980c17fc7795e4032b8bd185547f3701bc22a2e3d946` | Suricata reported 989 packets, 0 drops: same count as `tcpdump` |
-| `lab24-eve-no-stats.json` | 160 events: 17 alert, 114 flow, 14 http, 15 fileinfo | `83e36bd433c7cce2cad11c35b960f5ced389ec7d8361963e64eeb6d3f207c82c` | Derived from `eve.json` by removing periodic `stats` events only |
-| Rebuilt `update.ps1` | 114 B, from HTTP Export Objects | `e710f307…b695` | Matches server log |
-| Rebuilt POST body | 143,393 B, from HTTP Export Objects | `24164f92…647d` | Matches source and destination hashes |
+| `lab24-incident.pcap` (EVD-001) | 989 frames, 221,492 bytes, 17:45:17.755 → 18:03:44.237 | `d789b88879e77d8ba34b174c8b24694fc94929771a1e9f5d6b8e5c8099af03cb` | Hashed after `tcpdump` exited; re-verified after transfer (`sha256sum -c`: OK). 0 packets dropped by kernel |
+| `lab24-fast.log` (EVD-002) | 17 Suricata alerts | `78934110d1d994659671980c17fc7795e4032b8bd185547f3701bc22a2e3d946` | Suricata reported 989 packets, 0 drops: same count as `tcpdump` |
+| `lab24-eve-no-stats.json` (EVD-004) | 160 events: 17 alert, 114 flow, 14 http, 15 fileinfo | `83e36bd433c7cce2cad11c35b960f5ced389ec7d8361963e64eeb6d3f207c82c` | Derived from `eve.json` by removing periodic `stats` events only |
+| Rebuilt `update.ps1` (EVD-005) | 114 B, from HTTP Export Objects | `e710f307…b695` | Matches server log |
+| Rebuilt POST body (EVD-006) | 143,393 B, from HTTP Export Objects | `24164f92…647d` | Matches source and destination hashes |
 
-Published in [`lab25-investigating-from-the-alert/evidence/`](../lab25-investigating-from-the-alert/evidence/).
+Published in [`lab25-investigating-from-the-alert/evidence/`](../lab25-investigating-from-the-alert/evidence/). Identifiers, origin and handling of each item: [§12](#12-chain-of-custody).
 
 ---
 
@@ -153,6 +154,7 @@ The two false inferences are the main lesson of this case: the tempting story "o
 4. **Clock alignment.** All times use the sensor's clock. The workstation's clock ran about 1 s ahead; host-side times in the timeline are corroboration only.
 5. **Self-staged scenario.** The incident was staged in LAB 24, so its ground truth was known. Ground truth was used to **grade** the findings after the fact, not to reach them.
 6. **Cleartext protocol.** The whole case was readable because it used HTTP. Over HTTPS, F1–F5 would be reduced to sizes, timing and the TLS SNI (see LAB 13).
+7. **Custody formalised afterwards.** The chain of custody was documented on 2026-12-23. The hash of the original `eve.json` and some tool versions and times were not recorded; they are listed as gaps (§12).
 
 ---
 
@@ -211,3 +213,16 @@ jq -c 'select(.flow_id==2015679503187622) | {event_type, http, flow}' lab24-eve-
 ```
 
 To regenerate the incident itself, follow [LAB 24](../lab24-staging-the-incident/) with [`site/c2.py`](../lab24-staging-the-incident/site/c2.py) and the LAB 22 rules. Hashes of the generated CSV will differ, since its values are random.
+
+---
+
+## 12. Chain of Custody
+
+The full annex is in [`chain-of-custody/`](chain-of-custody/README.md) and follows the procedure [`POP-DFIR-001`](../../methodology/chain-of-custody/POP-DFIR-001.md). It was prepared on 2026-12-23, after the investigation, and separates records made at the time from those reconstructed later.
+
+- **Verified on 2026-12-23:** the published capture and both Suricata logs match the hashes recorded on 2026-12-03. The script and the customer list were extracted again from the capture with matching hashes.
+- **Main gap:** no hash of the original `eve.json` (EVD-003) was recorded before the `stats` events were removed, so EVD-004 cannot be tied to its source by integrity data.
+- **Destination copy:** the server computed the hash of the upload but did not store the file. EVD-008 is therefore a record of a hash, not a preserved file.
+- **Not verified:** whether the original files still exist on the lab VMs.
+
+These gaps do not change findings F1 to F6. The capture (EVD-001) supports each of them, and its hash was recorded on the day.
